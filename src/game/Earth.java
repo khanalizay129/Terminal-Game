@@ -4,10 +4,7 @@ import edu.monash.fit2099.engine.displays.Display;
 import edu.monash.fit2099.engine.positions.DefaultGroundCreator;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.positions.World;
-import game.actors.Bear;
-import game.actors.Deer;
-import game.actors.Player;
-import game.actors.Wolf;
+import game.actors.*;
 import game.grounds.HazelnutTree;
 import game.grounds.Snow;
 import game.grounds.WildAppleTree;
@@ -66,5 +63,6 @@ public class Earth extends World {
         gameMap.at(1,3).addActor(new Deer());
         gameMap.at(3,3).addActor(new Wolf());
         gameMap.at(3, 1).addActor(new Bear());
+        gameMap.at(32, 7).addActor(new Dragon());
     }
 }
