@@ -63,6 +63,6 @@ public class Earth extends World {
         gameMap.at(1,3).addActor(new Deer());
         gameMap.at(3,3).addActor(new Wolf());
         gameMap.at(3, 1).addActor(new Bear());
-        gameMap.at(32, 7).addActor(new Dragon());
+        gameMap.at(4, 7).addActor(new Dragon());
     }
 }

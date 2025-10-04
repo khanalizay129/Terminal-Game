@@ -14,6 +14,7 @@ public class Claw extends IntrinsicWeapon
      * Constructor for Claw.
      */
     public Claw() {
-        super(75, "claws", 80, "Claw");
+        super(1, "claws", 80, "Claw");
     }
+    // damage is 75, just for testing its 1
 }

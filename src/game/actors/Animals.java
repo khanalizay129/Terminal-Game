@@ -1,9 +1,11 @@
 package game.actors;
 
+import edu.monash.fit2099.engine.GameEntity;
 import edu.monash.fit2099.engine.actions.*;
 import edu.monash.fit2099.engine.actors.*;
 import edu.monash.fit2099.engine.actors.attributes.ActorAttributeOperation;
 import edu.monash.fit2099.engine.actors.attributes.BaseAttributes;
+import edu.monash.fit2099.engine.capabilities.Status;
 import edu.monash.fit2099.engine.displays.Display;
 import edu.monash.fit2099.engine.items.Item;
 import edu.monash.fit2099.engine.positions.GameMap;
@@ -12,6 +14,8 @@ import game.actions.TameAction;
 import game.actors.attributes.Abilities;
 import game.actors.attributes.Statistic;
 import game.capabilities.CanTame;
+import game.capabilities.Flammable;
+import game.capabilities.Freezable;
 import game.capabilities.Tameable;
 
 import java.util.List;
@@ -23,7 +27,8 @@ import java.util.TreeMap;
  * Handles logic for taming, actions, and behaviour execution for all
  * subclass that extends Animals class
  */
-public abstract class Animals extends Actor implements Tameable {
+public abstract class Animals extends Actor implements Tameable, Flammable, Freezable
+{
 
     private boolean tamed;
 
@@ -53,6 +58,17 @@ public abstract class Animals extends Actor implements Tameable {
      */
     public void clearBehaviours() {
         behaviours.clear();
+    }
+
+    @Override
+    public void burn(int damage) {
+        this.enableAbility(Statistic.BURNING);
+        this.hurt(damage);
+    }
+
+    @Override
+    public void freeze(GameEntity gameEntity) {
+        this.enableAbility(Statistic.FROZEN);
     }
 
     /**
@@ -86,13 +102,19 @@ public abstract class Animals extends Actor implements Tameable {
      */
     @Override
     public Action playTurn(ActionList actions, Action lastAction, GameMap map, Display display) {
-        for (Behaviour behaviour : behaviours.values()) {
-            Action action = behaviour.generateAction(this, map);
-            if (action != null) {
-                return action;
+        for (Status status : this.statuses()) {
+            display.println(this + status.toString());
+        }
+
+        if (!this.hasAbility(Statistic.FROZEN)) {
+            for (Behaviour behaviour : behaviours.values()) {
+                Action action = behaviour.generateAction(this, map);
+                if (action != null) {
+                    return action;
+                }
             }
         }
-        return new DoNothingAction();
+            return new DoNothingAction();
     }
 
     /**
