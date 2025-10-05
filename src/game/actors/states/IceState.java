@@ -12,8 +12,8 @@ import java.util.Random;
 
 public class IceState implements AnimalStates {
 
-    private final int MIN_DURATION = 1;
-    private final int MAX_DURATION = 4;
+    private final int MIN_DURATION = 2;
+    private final int MAX_DURATION = 10;
     private final float WIND_STATE_RATE = 0.5f;
     private final float FIRE_STATE_RATE = 0.75f;
     private static final Random RANDOM = new Random();
@@ -33,16 +33,18 @@ public class IceState implements AnimalStates {
                 Actor target = destination.getActor();
 
                 if (freezable != null && !animal.getTamed() &&
-                    !target.hasAbility(Statistic.FROZEN)) {
-//                    display.println(target + " is frozen for " + duration + " turns.");
+                        !target.hasStatus(Freezing.class)) {
                     target.addStatus(new Freezing(freezable, duration));
+                    freezable.freeze(target);
+                    display.println(animal + " freezes " + target + " for " + duration + " turns.");
                 }
                 else if (freezable != null && animal.getTamed() &&
                         !target.hasAbility(Statistic.TAMED) &&
                         !target.equals(animal.getTamer()) &&
-                        !target.hasAbility(Statistic.FROZEN)) {
-//                    display.println(target + " is frozen for " + duration + " turns.");
+                        !target.hasStatus(Freezing.class)) {
                     target.addStatus(new Freezing(freezable, duration));
+                    freezable.freeze(target);
+                    display.println(animal + " freezes " + target + " for " + duration + " turns.");
                 }
             }
         }
@@ -57,7 +59,8 @@ public class IceState implements AnimalStates {
     }
 
     @Override
-    public String getName() {
+    public String getName()
+    {
         return "IceState";
     }
 }

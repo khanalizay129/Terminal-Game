@@ -14,12 +14,12 @@ import java.util.Random;
 
 public class FireState implements AnimalStates {
 
-    private final int MIN_DURATION = 1;
-    private final int MAX_DURATION = 4;
+    private final int MIN_DURATION = 2;
+    private final int MAX_DURATION = 5;
     private final float ICE_STATE_RATE = 0.5f;
     private final float WIND_STATE_RATE = 0.75f;
     private static final Random RANDOM = new Random();
-
+    private final int DAMAGE = 5;
 
     @Override
     public void executeEffect(StatefulAnimal animal, GameMap map, Display display) {
@@ -35,16 +35,18 @@ public class FireState implements AnimalStates {
                 Actor target = destination.getActor();
 
                 if (flammable != null && !animal.getTamed() &&
-                    !target.hasAbility(Statistic.BURNING)) {
-//                    display.println(target + " is burning for " + duration + " turns.");
-                    target.addStatus(new Burning(flammable, duration));
+                        !target.hasStatus(Burning.class)) {
+                    target.addStatus(new Burning(flammable, duration, DAMAGE));
+                    display.println(animal + " burns " + target + " for " +
+                            DAMAGE + " damage for " + duration + " turns.");
                 }
                 else if (flammable != null && animal.getTamed() &&
                         !target.hasAbility(Statistic.TAMED) &&
                         !target.equals(animal.getTamer()) &&
-                        !target.hasAbility(Statistic.BURNING)) {
-//                    display.println(target + " is burning for " + duration + " turns.");
-                    target.addStatus(new Burning(flammable, duration));
+                        !target.hasStatus(Burning.class)) {
+                    target.addStatus(new Burning(flammable, duration, DAMAGE));
+                    display.println(animal + " burns " + target + " for " +
+                            DAMAGE + " damage for " + duration + " turns.");
                 }
             }
         }
@@ -59,7 +61,8 @@ public class FireState implements AnimalStates {
     }
 
     @Override
-    public String getName() {
+    public String getName()
+    {
         return "FireState";
     }
 }

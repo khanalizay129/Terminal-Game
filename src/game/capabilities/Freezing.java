@@ -3,7 +3,6 @@ package game.capabilities;
 import edu.monash.fit2099.engine.GameEntity;
 import edu.monash.fit2099.engine.capabilities.Status;
 import edu.monash.fit2099.engine.positions.Location;
-import game.actors.attributes.Statistic;
 
 
 public class Freezing implements Status {
@@ -20,9 +19,6 @@ public class Freezing implements Status {
         if (freezable != null) {
             freezable.freeze(gameEntity);
             duration--;
-            if (duration <= 0) {
-                gameEntity.disableAbility(Statistic.FROZEN);
-            }
         }
     }
 
@@ -33,7 +29,6 @@ public class Freezing implements Status {
 
     @Override
     public String toString() {
-        return freezable + " Freeze effect: " + duration + " turns";
+        return " Freezing effect: " + "Frozen for " + duration + " turns";
     }
-
 }

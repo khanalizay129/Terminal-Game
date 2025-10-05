@@ -6,6 +6,6 @@ import edu.monash.fit2099.engine.actions.Action;
 import java.util.Random;
 
 public interface Freezable {
-    void freeze(GameEntity gameEntity);
+    Action freeze(GameEntity gameEntity);
 
 }
