@@ -3,27 +3,25 @@ package game.capabilities;
 import edu.monash.fit2099.engine.GameEntity;
 import edu.monash.fit2099.engine.capabilities.Status;
 import edu.monash.fit2099.engine.positions.Location;
-import game.actors.attributes.Statistic;
 
 
 public class Burning implements Status {
 
     private int duration;
     private final Flammable flammable;
+    private int damage;
 
-    public Burning(Flammable flammable, int duration) {
+    public Burning(Flammable flammable, int duration, int damage) {
         this.flammable = flammable;
         this.duration = duration;
+        this.damage = damage;
     }
 
     @Override
     public void tickStatus(GameEntity gameEntity, Location location) {
         if (flammable != null) {
-            flammable.burn(5);
+            flammable.burn(damage);
             duration--;
-            if (duration <= 0) {
-                gameEntity.disableAbility(Statistic.BURNING);
-            }
         }
     }
 
@@ -34,7 +32,6 @@ public class Burning implements Status {
 
     @Override
     public String toString() {
-        return " Burning effect: " + duration + " turns";
+        return " Burning effect: -" + damage + " damage for " + duration + " turns";
     }
-
 }

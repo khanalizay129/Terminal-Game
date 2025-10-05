@@ -13,10 +13,7 @@ import game.actions.AttackAction;
 import game.actions.TameAction;
 import game.actors.attributes.Abilities;
 import game.actors.attributes.Statistic;
-import game.capabilities.CanTame;
-import game.capabilities.Flammable;
-import game.capabilities.Freezable;
-import game.capabilities.Tameable;
+import game.capabilities.*;
 
 import java.util.List;
 import java.util.Random;
@@ -62,13 +59,12 @@ public abstract class Animals extends Actor implements Tameable, Flammable, Free
 
     @Override
     public void burn(int damage) {
-        this.enableAbility(Statistic.BURNING);
         this.hurt(damage);
     }
 
     @Override
-    public void freeze(GameEntity gameEntity) {
-        this.enableAbility(Statistic.FROZEN);
+    public Action freeze(GameEntity gameEntity) {
+        return new DoNothingAction();
     }
 
     /**
@@ -106,12 +102,15 @@ public abstract class Animals extends Actor implements Tameable, Flammable, Free
             display.println(this + status.toString());
         }
 
-        if (!this.hasAbility(Statistic.FROZEN)) {
-            for (Behaviour behaviour : behaviours.values()) {
-                Action action = behaviour.generateAction(this, map);
-                if (action != null) {
-                    return action;
-                }
+        if (hasStatus(Freezing.class)){
+            display.println(this + " is frozen!");
+            return this.freeze(this);
+        }
+
+        for (Behaviour behaviour : behaviours.values()) {
+            Action action = behaviour.generateAction(this, map);
+            if (action != null) {
+                return action;
             }
         }
             return new DoNothingAction();
