@@ -6,6 +6,7 @@ import edu.monash.fit2099.engine.positions.Location;
 
 public interface StatefulAnimal{
     Actor getTamer();
+    boolean getTamed();
     void setTamer(Actor tamer);
     Location getLocation(GameMap map);
 }
