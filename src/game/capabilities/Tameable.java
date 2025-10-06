@@ -77,11 +77,6 @@ public interface Tameable {
     boolean attemptTame();
 
     /**
-     * Returns the probability between 0.0 and 1.0 that tameable object can be tamed.
-     */
-    double getTameProbability();
-
-    /**
      * Get List of items from tameable object inventory
      */
     List<Item> getItemInventory();

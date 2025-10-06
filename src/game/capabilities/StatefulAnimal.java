@@ -9,4 +9,6 @@ public interface StatefulAnimal{
     boolean getTamed();
     void setTamer(Actor tamer);
     Location getLocation(GameMap map);
+    void enableAbility(Enum<?> ability);
+    void disableAbility(Enum<?> ability);
 }

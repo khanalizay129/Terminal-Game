@@ -43,7 +43,7 @@ public class WindState implements AnimalStates {
     }
 
     @Override
-    public AnimalStates getNextState() {
+    public AnimalStates getNextState(Actor actor) {
         float rand = RANDOM.nextFloat();
         if (rand < FIRE_STATE_RATE) {return new FireState();}
         else if (rand < ICE_STATE_RATE) {return new IceState();}
