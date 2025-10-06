@@ -28,6 +28,7 @@ public abstract class Animals extends Actor implements Tameable, Flammable, Free
 {
 
     private boolean tamed;
+    protected float tameRate;
 
     private final TreeMap<Integer, Behaviour> behaviours = new TreeMap<>();
 
@@ -38,8 +39,9 @@ public abstract class Animals extends Actor implements Tameable, Flammable, Free
      * @param displayChar character display of animal
      * @param hitPoints starting health points
      */
-    public Animals(String name, char displayChar, int hitPoints) {
+    public Animals(String name, char displayChar, int hitPoints, float tameRate) {
         super(name, displayChar, hitPoints);
+        this.tameRate = tameRate;
     }
 
     /**
@@ -207,7 +209,7 @@ public abstract class Animals extends Actor implements Tameable, Flammable, Free
     @Override
     public boolean attemptTame() {
         Random rand = new Random();
-        return rand.nextDouble() < getTameProbability();
+        return rand.nextDouble() < tameRate;
     }
 
     /**
