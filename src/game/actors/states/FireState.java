@@ -5,6 +5,7 @@ import edu.monash.fit2099.engine.displays.Display;
 import edu.monash.fit2099.engine.positions.Exit;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.positions.Location;
+import game.actors.attributes.Abilities;
 import game.actors.attributes.Statistic;
 import game.capabilities.Burning;
 import game.capabilities.Flammable;
@@ -37,6 +38,7 @@ public class FireState implements AnimalStates {
                 if (flammable != null && !animal.getTamed() &&
                         !target.hasStatus(Burning.class)) {
                     target.addStatus(new Burning(flammable, duration, DAMAGE));
+                    animal.enableAbility(Abilities.CAN_SHOOT_FIREBALL);
                     display.println(animal + " burns " + target + " for " +
                             DAMAGE + " damage for " + duration + " turns.");
                 }
@@ -45,6 +47,7 @@ public class FireState implements AnimalStates {
                         !target.equals(animal.getTamer()) &&
                         !target.hasStatus(Burning.class)) {
                     target.addStatus(new Burning(flammable, duration, DAMAGE));
+                    animal.enableAbility(Abilities.CAN_SHOOT_FIREBALL);
                     display.println(animal + " burns " + target + " for " +
                             DAMAGE + " damage for " + duration + " turns.");
                 }
@@ -53,10 +56,16 @@ public class FireState implements AnimalStates {
     }
 
     @Override
-    public AnimalStates getNextState() {
+    public AnimalStates getNextState(Actor actor) {
         float rand = RANDOM.nextFloat();
-        if (rand < ICE_STATE_RATE) {return new IceState();}
-        else if (rand < WIND_STATE_RATE) {return new WindState();}
+        if (rand < ICE_STATE_RATE) {
+            actor.disableAbility(Abilities.CAN_SHOOT_FIREBALL);
+            return new IceState();
+        }
+        else if (rand < WIND_STATE_RATE) {
+            actor.disableAbility(Abilities.CAN_SHOOT_FIREBALL);
+            return new WindState();
+        }
         else return this;
     }
 
