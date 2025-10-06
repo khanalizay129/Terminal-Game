@@ -3,7 +3,6 @@ package game.actors;
 import edu.monash.fit2099.engine.actions.Action;
 import edu.monash.fit2099.engine.actions.ActionList;
 import edu.monash.fit2099.engine.actors.Actor;
-import edu.monash.fit2099.engine.actors.Behaviour;
 import edu.monash.fit2099.engine.displays.Display;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.positions.Location;
@@ -11,10 +10,7 @@ import game.actors.attributes.Statistic;
 import game.actors.states.AnimalStates;
 import game.capabilities.StatefulAnimal;
 
-import java.util.TreeMap;
-
 public abstract class Creatures extends Animals implements StatefulAnimal {
-    private final TreeMap<Integer, Behaviour> behaviours = new TreeMap<>();
     private Actor tamer;
     protected AnimalStates currentState;
 
@@ -29,14 +25,6 @@ public abstract class Creatures extends Animals implements StatefulAnimal {
     public Creatures(String name, char displayChar, int hitPoints, float tameRate, AnimalStates currentState) {
         super(name, displayChar, hitPoints, tameRate);
         this.currentState = currentState;
-    }
-
-    /**
-     * Add a behaviour with priority ranking order
-     * Lower number means higher priority
-     */
-    public void addBehaviour(int priority, Behaviour behaviour) {
-        behaviours.put(priority, behaviour);
     }
 
     /**
@@ -62,8 +50,10 @@ public abstract class Creatures extends Animals implements StatefulAnimal {
     {
         display.println(this + " is in " + currentState.getName());
         currentState.executeEffect(this, map, display);
+        Action action = super.playTurn(actions, lastAction, map, display);
         currentState = currentState.getNextState(this);
-        return super.playTurn(actions, lastAction, map, display);    }
+        return action;
+    }
 
     @Override
     public Location getLocation(GameMap map)

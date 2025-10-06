@@ -24,6 +24,7 @@ public class FireState implements AnimalStates {
 
     @Override
     public void executeEffect(StatefulAnimal animal, GameMap map, Display display) {
+        animal.enableAbility(Abilities.CAN_SHOOT_FIREBALL);
         Location here = animal.getLocation(map);
         Random rand = new Random();
         int duration = rand.nextInt(MIN_DURATION,MAX_DURATION);
@@ -38,7 +39,6 @@ public class FireState implements AnimalStates {
                 if (flammable != null && !animal.getTamed() &&
                         !target.hasStatus(Burning.class)) {
                     target.addStatus(new Burning(flammable, duration, DAMAGE));
-                    animal.enableAbility(Abilities.CAN_SHOOT_FIREBALL);
                     display.println(animal + " burns " + target + " for " +
                             DAMAGE + " damage for " + duration + " turns.");
                 }
@@ -47,7 +47,6 @@ public class FireState implements AnimalStates {
                         !target.equals(animal.getTamer()) &&
                         !target.hasStatus(Burning.class)) {
                     target.addStatus(new Burning(flammable, duration, DAMAGE));
-                    animal.enableAbility(Abilities.CAN_SHOOT_FIREBALL);
                     display.println(animal + " burns " + target + " for " +
                             DAMAGE + " damage for " + duration + " turns.");
                 }
