@@ -89,6 +89,14 @@ public abstract class Animals extends Actor implements Tameable {
      */
     @Override
     public Action playTurn(ActionList actions, Action lastAction, GameMap map, Display display) {
+
+        decreaseWarmth();
+
+        if (this.getAttribute(Statistic.WARMTH) <= 0) {
+            unconscious(map);
+
+        }
+
         for (Behaviour behaviour : behaviours.values()) {
             Action action = behaviour.generateAction(this, map);
             if (action != null) {
@@ -97,6 +105,15 @@ public abstract class Animals extends Actor implements Tameable {
         }
         return new DoNothingAction();
     }
+
+    /**
+     * Decreases warmth level of animal
+     */
+    public void decreaseWarmth() {
+        this.modifyAttribute(Statistic.WARMTH, ActorAttributeOperation.DECREASE, 1);
+    }
+
+
 
     /**
      * Returns list of allowable actions from another actor against animal.
