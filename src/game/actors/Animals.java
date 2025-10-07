@@ -3,6 +3,7 @@ package game.actors;
 import edu.monash.fit2099.engine.actions.*;
 import edu.monash.fit2099.engine.actors.*;
 import edu.monash.fit2099.engine.actors.attributes.ActorAttributeOperation;
+import edu.monash.fit2099.engine.actors.attributes.BaseActorAttribute;
 import edu.monash.fit2099.engine.actors.attributes.BaseAttributes;
 import edu.monash.fit2099.engine.displays.Display;
 import edu.monash.fit2099.engine.items.Item;
@@ -36,8 +37,10 @@ public abstract class Animals extends Actor implements Tameable {
      * @param displayChar character display of animal
      * @param hitPoints starting health points
      */
-    public Animals(String name, char displayChar, int hitPoints) {
+    public Animals(String name, char displayChar, int hitPoints, int warmth) {
+
         super(name, displayChar, hitPoints);
+        this.addNewStatistic(Statistic.WARMTH, new BaseActorAttribute(warmth));
     }
 
     /**

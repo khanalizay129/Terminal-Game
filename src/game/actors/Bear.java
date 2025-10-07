@@ -22,7 +22,7 @@ public class Bear extends Animals {
      * Bear starts with 200 hit points, have claw weapon and can attack and wander around
      */
     public Bear() {
-        super("Bear", 'B', 200);
+        super("Bear", 'B', 200, 50);
         this.setIntrinsicWeapon(new Claw());
         this.enableAbility(Abilities.CAN_ATTACK);
         setTamed(false);

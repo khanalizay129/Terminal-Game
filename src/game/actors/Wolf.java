@@ -22,7 +22,7 @@ public class Wolf extends Animals {
      * Wolf starts with 100 hit points, have fangs weapon and can attack and wander around
      */
     public Wolf() {
-        super("Wolf", 'e', 100);
+        super("Wolf", 'e', 100, 25);
         this.setIntrinsicWeapon(new Fangs());
         this.enableAbility(Abilities.CAN_ATTACK);
         setTamed(false);

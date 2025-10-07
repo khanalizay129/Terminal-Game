@@ -31,7 +31,7 @@ public class Deer extends Animals implements Collectible {
      * Deers start with 50 hit points and start with WanderBehaviour
      */
     public Deer() {
-        super("Dear", 'd', 50);
+        super("Dear", 'd', 50, 10);
         this.setTamed(false);
         addBehaviour(0, new WanderBehaviour());
     }
