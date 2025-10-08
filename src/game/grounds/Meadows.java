@@ -2,6 +2,7 @@ package game.grounds;
 
 import edu.monash.fit2099.engine.positions.Location;
 import game.actors.Animals;
+import game.actors.attributes.Abilities;
 
 import java.util.List;
 
@@ -9,11 +10,13 @@ import java.util.List;
  * Spawner type Meadows
  */
 public class Meadows extends Spawner{
+    private static final int SPAWN_INTERVAL = 7;
+    private static final double SPAWN_CHANCE = 0.5;
+
     /**
      * Constructor for Spawner class
      *
-     * @param displayChar Displays char of spawner
-     * @param name        Name of spawner
+     * @param spawnable instance of subclass of Animals
      */
     public Meadows(List<Class<? extends Animals>> spawnable) {
         super('w', "Meadows", spawnable);
@@ -24,6 +27,24 @@ public class Meadows extends Spawner{
      */
     @Override
     protected void maybeSpawnAnimal(Location location) {
+        if (turnCounter % SPAWN_INTERVAL != 0) return;
 
+        List<Location> surroundings = location.getNearbyLocations(RADIUS)
+                .stream()
+                .filter(loc -> !loc.containsAnActor())
+                .toList();
+        if (surroundings.isEmpty() || random.nextDouble() >= SPAWN_CHANCE)
+            return;
+
+        Location loc = surroundings.get(random.nextInt(surroundings.size()));
+
+        Class<? extends Animals> type = spawnable.get(random.nextInt(spawnable.size()));
+        Animals newAnimal = createNewAnimal(type);
+        if (newAnimal != null) {
+            newAnimal.enableAbility(Abilities.CAN_TAME);
+            try {
+                loc.addActor(newAnimal);
+            } catch (edu.monash.fit2099.engine.GameEngineException e) {}
+        }
     }
 }
