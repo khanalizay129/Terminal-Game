@@ -10,7 +10,7 @@ import java.util.List;
  */
 public class Tundra extends Spawner{
 
-    private final double SPAWN_CHANCE = 0.05;
+    private static final double SPAWN_CHANCE = 0.05;
 
     /**
      * Constructor for Spawner class
@@ -26,24 +26,24 @@ public class Tundra extends Spawner{
      */
     @Override
     protected void maybeSpawnAnimal(Location location) {
-        List<Location> surroundings = location.getNearbyLocations(RADIUS);
+        List<Location> surroundings = location.getNearbyLocations(RADIUS)
+                .stream()
+                .filter(loc -> !loc.containsAnActor())
+                .toList();
 
-        for (Location loc : surroundings) {
-            if (!loc.containsAnActor() && random.nextDouble() < SPAWN_CHANCE) {
-               //Gets a random class from list
-                Class<? extends Animals> type = spawnable.get(random.nextInt(spawnable.size()));
-                Animals newAnimal = createNewAnimal(type);
-                if (newAnimal != null) {
-                    //Increases hitpoints by 10 and makes animal cold resistant(no decrease in warmth) for tundra spawner
-                    newAnimal.heal(10);
-                    newAnimal.setColdResistant(true);
-                    try {
-                        loc.addActor(newAnimal);
-                    }
-                    catch (edu.monash.fit2099.engine.GameEngineException e){
-                    }
-                }
-            }
+        if (surroundings.isEmpty() || random.nextDouble() >= SPAWN_CHANCE)
+            return;
+
+        Location loc = surroundings.get(random.nextInt(surroundings.size()));
+        Class<? extends Animals> type = spawnable.get(random.nextInt(spawnable.size()));
+
+        Animals newAnimal = createNewAnimal(type);
+        if (newAnimal != null) {
+            newAnimal.heal(10);
+            newAnimal.setColdResistant(true);
+            try {
+                loc.addActor(newAnimal);
+            } catch (edu.monash.fit2099.engine.GameEngineException e) {}
         }
 
     }
