@@ -7,10 +7,8 @@ import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.actors.attributes.ActorAttributeOperation;
 import edu.monash.fit2099.engine.actors.attributes.BaseActorAttribute;
 import edu.monash.fit2099.engine.displays.Display;
-import edu.monash.fit2099.engine.items.Item;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.displays.Menu;
-import edu.monash.fit2099.engine.positions.Location;
 import game.actors.attributes.Abilities;
 import game.items.Bedroll;
 import game.weapons.BareFist;
@@ -85,12 +83,12 @@ public class Player extends Actor {
      * @param actions players available actions
      * @param map current game map
      */
-    public void getLocationItems(ActionList actions, GameMap map) {
-        Location here = map.locationOf(this);
-        for (Item item : here.getItems()) {
-            actions.add(item.allowableActions(this, here));
-        }
-    }
+//    public void getLocationItems(ActionList actions, GameMap map) {
+//        Location here = map.locationOf(this);
+//        for (Item item : here.getItems()) {
+//            actions.add(item.allowableActions(this, here));
+//        }
+//    }
 
     /**
      * Returns toString of current status of the player
@@ -119,7 +117,7 @@ public class Player extends Actor {
         }
         decreaseAttributes(lastAction);
         display.println(this.statusString());
-        getLocationItems(actions, map);
+//        getLocationItems(actions, map);
 
         // Handle multi-turn Actions
         if (lastAction.getNextAction() != null) {
