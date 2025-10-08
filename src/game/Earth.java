@@ -12,6 +12,7 @@ import game.grounds.HazelnutTree;
 import game.grounds.Snow;
 import game.grounds.WildAppleTree;
 import game.grounds.YewBerryTree;
+import game.weapons.Axe;
 
 import java.util.Arrays;
 import java.util.List;
@@ -66,5 +67,6 @@ public class Earth extends World {
         gameMap.at(1,3).addActor(new Deer());
         gameMap.at(3,3).addActor(new Wolf());
         gameMap.at(3, 1).addActor(new Bear());
+        gameMap.at(1,0).addItem(new Axe(15, "swings axe at", 75, "Axe", 'p'));
     }
 }
