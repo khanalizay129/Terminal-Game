@@ -55,6 +55,11 @@ public abstract class Spawner extends Ground {
      */
     protected abstract void maybeSpawnAnimal(Location location);
 
+    /**
+     * Creates new animal instance
+     * @param animal Subclass of animals abstract class
+     * @return instance of subclass of Animals
+     */
     protected Animals createNewAnimal(Class<? extends Animals> animal) {
         try {
             return animal.getDeclaredConstructor().newInstance();
