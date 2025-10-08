@@ -8,10 +8,7 @@ import game.actors.Bear;
 import game.actors.Deer;
 import game.actors.Player;
 import game.actors.Wolf;
-import game.grounds.HazelnutTree;
-import game.grounds.Snow;
-import game.grounds.WildAppleTree;
-import game.grounds.YewBerryTree;
+import game.grounds.*;
 
 import java.util.Arrays;
 import java.util.List;
@@ -63,8 +60,12 @@ public class Earth extends World {
 
         Player player = new Player("Explorer", 'ඞ', 100);
         this.addPlayer(player, gameMap.at(1, 1));
-        gameMap.at(1,3).addActor(new Deer());
-        gameMap.at(3,3).addActor(new Wolf());
-        gameMap.at(3, 1).addActor(new Bear());
+        //gameMap.at(1,3).addActor(new Deer());
+        //gameMap.at(3,3).addActor(new Wolf());
+        //gameMap.at(3, 1).addActor(new Bear());
+        gameMap.at(10,5).setGround(new Tundra(List.of(Bear.class)));
+        gameMap.at(10,9).setGround(new Caves(List.of(Bear.class, Wolf.class, Deer.class)));
+        gameMap.at(7,5).setGround(new Meadows(List.of(Deer.class)));
+
     }
 }
