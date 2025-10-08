@@ -1,9 +1,12 @@
 package game.weapons;
 
+import edu.monash.fit2099.engine.actions.ActionList;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.items.Item;
 import edu.monash.fit2099.engine.positions.GameMap;
+import edu.monash.fit2099.engine.positions.Location;
 import edu.monash.fit2099.engine.weapons.Weapon;
+import game.actions.AttackAction;
 
 import java.util.Random;
 
@@ -48,5 +51,60 @@ public class PhysicalWeapon extends Item implements Weapon {
         target.hurt(damage);
         return String.format("%s %s %s for %d damage", attacker, verb, target, damage);
 
+    }
+
+//    public ActionList getAttackActions(Actor target, String direction, GameMap map) {
+//        ActionList actions = new ActionList();
+//        actions.add(new AttackAction(target, direction, this));
+//        return actions;
+//    }
+
+//    public ActionList allowableActions(Actor target, Location location) {
+//        ActionList actions = new ActionList();
+//        actions.add(new AttackAction(target, location.toString(), this));
+//        return actions;
+//    }
+
+    /**
+     * When the weapon is on the ground — no attack actions.
+     * Only actions like pickup should appear.
+     */
+//    public ActionList allowableActions(Actor target, Location location) {
+////        return new ActionList(); // No attack from ground
+//        ActionList actions = new ActionList();
+//
+//        String direction = "";
+//        Location here = location.map().locationOf(target);
+//        direction = here.toString();
+//
+//        actions.add(new AttackAction(target, direction, this));
+//        return actions;
+//    }
+
+    /**
+     * When the weapon is held by an actor — allow attacking others.
+     */
+//    public ActionList allowableActions(Actor target, String direction, GameMap map) {
+//        ActionList actions = new ActionList();
+//        actions.add(new AttackAction(target, direction, this));
+//        return actions;
+//    }
+
+//
+
+    /**
+            * @param otherActor The actor that can be attacked (the target)
+     * @param location The location of the target actor
+     * @return ActionList containing AttackAction against the target
+     */
+    public ActionList allowableActions(Actor otherActor, Location location) {
+        ActionList actions = new ActionList();
+
+        // The engine automatically prevents self-attack, so we don't need to check here
+        // Add attack action with this weapon against the otherActor
+        String direction = location.toString();
+        actions.add(new AttackAction(otherActor, direction, this));
+
+        return actions;
     }
 }
