@@ -29,6 +29,7 @@ public abstract class Animals extends Actor implements Tameable {
     private boolean tamed;
 
     private final TreeMap<Integer, Behaviour> behaviours = new TreeMap<>();
+    private boolean coldResistant = false;
 
     /**
      * Constructor for all animals.
@@ -110,9 +111,26 @@ public abstract class Animals extends Actor implements Tameable {
      * Decreases warmth level of animal
      */
     public void decreaseWarmth() {
-        this.modifyAttribute(Statistic.WARMTH, ActorAttributeOperation.DECREASE, 1);
+        if(!coldResistant) {
+            this.modifyAttribute(Statistic.WARMTH, ActorAttributeOperation.DECREASE, 1);
+        }
     }
 
+    /**
+     * Setter for cold resistance
+     * @param coldResistant Boolean value of clod resistance
+     */
+    public void setColdResistant(boolean coldResistant) {
+        this.coldResistant = coldResistant;
+    }
+
+    /**
+     * Checks if animal cold resistant
+     * @return
+     */
+    public boolean isColdResistant() {
+        return coldResistant;
+    }
 
 
     /**
