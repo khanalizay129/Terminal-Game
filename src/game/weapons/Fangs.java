@@ -16,5 +16,5 @@ public class Fangs extends IntrinsicWeapon
     public Fangs() {
         super(1, "bites", 50, "Fangs");
     }
-    // damage is 50, just for testing its 1
+    // real dmg 50
 }

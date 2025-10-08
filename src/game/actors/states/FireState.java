@@ -16,11 +16,11 @@ import java.util.Random;
 public class FireState implements AnimalStates {
 
     private final int MIN_DURATION = 2;
-    private final int MAX_DURATION = 5;
+    private final int MAX_DURATION = 7;
     private final float ICE_STATE_RATE = 0.5f;
     private final float WIND_STATE_RATE = 0.75f;
     private static final Random RANDOM = new Random();
-    private final int DAMAGE = 5;
+    private final int DAMAGE = 2; // real dmg 20
 
     @Override
     public void executeEffect(StatefulAnimal animal, GameMap map, Display display) {

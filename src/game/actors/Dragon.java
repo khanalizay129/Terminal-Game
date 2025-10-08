@@ -10,14 +10,14 @@ import game.weapons.Breath;
 public class Dragon extends Creatures
 {
     private final int SHOOT_BURN_DURATION = 3;
-    private final int SHOOT_DAMAGE = 10;
+    private final int SHOOT_DAMAGE = 1; //real dmg 10
 
     /**
      * Constructor for all animals.
      */
     public Dragon()
     {
-        super("Dragon", '@', 500, 0.5f, new FireState());
+        super("Dragon", '@', 300, 0.5f, new FireState());
         this.setIntrinsicWeapon(new Breath());
         this.enableAbility(Abilities.CAN_ATTACK);
         addBehaviour(5, new ShootFireballBehaviour(this, SHOOT_BURN_DURATION, SHOOT_DAMAGE));

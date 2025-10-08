@@ -1,4 +1,3 @@
-// SpitBehaviour.java or ShootFireballBehaviour.java
 package game.behaviours;
 
 import edu.monash.fit2099.engine.actors.Behaviour;
@@ -40,7 +39,9 @@ public class ShootFireballBehaviour implements Behaviour {
                     }
                     if (isInLineOfSight(here, potentialTargetLocation, map)) {
                         Flammable flammable = potentialTargetLocation.getActorAs(Flammable.class);
-                        return new ShootFireballAction(target, duration, flammable, damage);
+                        if (flammable != null) {
+                            return new ShootFireballAction(target, duration, flammable, damage);
+                        }
                     }
                 }
             }
