@@ -31,6 +31,7 @@ public class Apple extends Item implements Consumable, CanTame {
     public Apple() {
         super("Apple", 'a', true);
         this.enableAbility(Abilities.CAN_TAME);
+        this.enableAbility(Abilities.CONSUMABLE);
     }
 
     /**
@@ -60,7 +61,11 @@ public class Apple extends Item implements Consumable, CanTame {
         actor.modifyAttribute(Statistic.HYDRATION,
                 ActorAttributeOperation.INCREASE, DECREASE_HYDRATION);
 
-        actor.removeItemFromInventory(this);
+        if (actor.getItemInventory().contains(this)) {
+            actor.removeItemFromInventory(this);
+        } else {
+            map.locationOf(actor).removeItem(this);
+        }
 
         return actor + " eats the " + this + " and restores " +
                 RESTORE_HEALTH + " health and " + DECREASE_HYDRATION

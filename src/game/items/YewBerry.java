@@ -27,6 +27,7 @@ public class YewBerry extends Item implements Consumable, CanTame {
     public YewBerry() {
         super("YewBerry", 'x', true);
         this.enableAbility(Abilities.CAN_TAME);
+        this.enableAbility(Abilities.CONSUMABLE);
     }
 
     /**
@@ -53,7 +54,11 @@ public class YewBerry extends Item implements Consumable, CanTame {
      */
     @Override
     public String consumeBy(Actor actor, GameMap map) {
-        actor.removeItemFromInventory(this);
+        if (actor.getItemInventory().contains(this)) {
+            actor.removeItemFromInventory(this);
+        } else {
+            map.locationOf(actor).removeItem(this);
+        }
         return actor + " eats the " + this + " and fell unconscious.\n" + actor.unconscious(map);
     }
 
