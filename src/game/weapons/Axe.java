@@ -2,6 +2,7 @@ package game.weapons;
 
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.positions.GameMap;
+import game.actions.BleedStatus;
 import game.actors.attributes.Status;
 import java.util.Random;
 
@@ -30,11 +31,19 @@ public class Axe extends PhysicalWeapon {
      */
     @Override
     public String attack(Actor attacker, Actor target, GameMap map) {
-        String attackString = super.attack(attacker, target, map);
+        String attackString = "";
+        Random rand = new Random();
+        if (!(rand.nextInt(100) <= this.hitRate)) {
+            attackString = attacker + " misses " + target + ".";
+            return attackString;
+        }
+        target.hurt(damage);
+        attackString = String.format("%s %s %s for %d damage", attacker, verb, target, damage);
         String bleedResult = "";
         Random random = new Random();
         if (!(random.nextInt(100) >= this.bleedRate)) {
-            target.enableAbility(Status.BLEED);
+//            target.enableAbility(Status.BLEED);
+//            target.addStatus(new BleedStatus());
             bleedResult =  "Bleed has been inflicted onto " + target;
             return attackString + "\n" + bleedResult;
 
