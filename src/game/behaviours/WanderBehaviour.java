@@ -31,6 +31,11 @@ public class WanderBehaviour implements Behaviour {
      */
     @Override
     public Action generateAction(Actor actor, GameMap map) {
+        Location loc = map.locationOf(actor);
+        if (loc == null) {
+            return null;
+        }
+
         ArrayList<Action> actions = new ArrayList<>();
 
         for (Exit exit : map.locationOf(actor).getExits()) {
