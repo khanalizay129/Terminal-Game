@@ -10,4 +10,6 @@ public enum Abilities {
     CAN_ATTACK,
     CAN_TAME,
     CAN_FETCH,
+    ANIMAL_CAN_EAT,
+    CONSUMABLE
 }
