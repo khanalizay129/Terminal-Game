@@ -1,17 +1,22 @@
 package game.actors;
 
+import edu.monash.fit2099.engine.GameEntity;
 import edu.monash.fit2099.engine.actions.Action;
 import edu.monash.fit2099.engine.actions.ActionList;
 import edu.monash.fit2099.engine.actions.DoNothingAction;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.actors.attributes.ActorAttributeOperation;
 import edu.monash.fit2099.engine.actors.attributes.BaseActorAttribute;
+import edu.monash.fit2099.engine.capabilities.Status;
 import edu.monash.fit2099.engine.displays.Display;
 import edu.monash.fit2099.engine.items.Item;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.displays.Menu;
 import edu.monash.fit2099.engine.positions.Location;
 import game.actors.attributes.Abilities;
+import game.capabilities.Flammable;
+import game.capabilities.Freezable;
+import game.capabilities.Freezing;
 import game.items.Bedroll;
 import game.items.TeleCube;
 import game.weapons.BareFist;
@@ -23,23 +28,24 @@ import game.items.Bottle;
  * Tracking hydration, warmth, and sleep status attributes
  * and manages actions each turn including sleeping and drinking.
  */
-public class Player extends Actor {
+public class Player extends Actor implements Freezable, Flammable {
 
     private final int DECREASE_LEVEL = 1;
 
-    private final int STARTING_HYDRATION = 20;
+    private final int STARTING_HYDRATION = 1000; // just for testing, normal is 20
 
-    private final int STARTING_WARMTH = 30;
+    private final int STARTING_WARMTH = 1000; // just for testing, normal is 30
 
 
     /**
      * Constructs the player with starting items and statistics
      *
-     * @param name name to call the player in the UI
+     * @param name        name to call the player in the UI
      * @param displayChar character to represent the player in the UI
-     * @param hitPoints players starting number of hitpoints
+     * @param hitPoints   players starting number of hitpoints
      */
-    public Player(String name, char displayChar, int hitPoints) {
+    public Player(String name, char displayChar, int hitPoints)
+    {
         super(name, displayChar, hitPoints);
         this.setIntrinsicWeapon(new BareFist());
         this.addNewStatistic(Statistic.HYDRATION, new BaseActorAttribute(STARTING_HYDRATION));
@@ -57,9 +63,11 @@ public class Player extends Actor {
      *
      * @return true if hydration or warmth is less than or equal to 0
      */
-    public Action isPlayerConscious(Display display, GameMap map) {
+    public Action isPlayerConscious(Display display, GameMap map)
+    {
         if (this.getAttribute(Statistic.HYDRATION) <= 0 ||
-                this.getAttribute(Statistic.WARMTH) <= 0) {
+                this.getAttribute(Statistic.WARMTH) <= 0)
+        {
             display.println(this.unconscious(map));
             return new DoNothingAction();
         }
@@ -73,7 +81,8 @@ public class Player extends Actor {
      */
     public void decreaseAttributes(Action lastAction)
     {
-        if (lastAction.getNextAction() == null) {
+        if (lastAction.getNextAction() == null)
+        {
             this.modifyAttribute(Statistic.HYDRATION,
                     ActorAttributeOperation.DECREASE, DECREASE_LEVEL);
             this.modifyAttribute(Statistic.WARMTH,
@@ -86,11 +95,13 @@ public class Player extends Actor {
      * that he can execute to the action list.
      *
      * @param actions players available actions
-     * @param map current game map
+     * @param map     current game map
      */
-    public void getLocationItems(ActionList actions, GameMap map) {
+    public void getLocationItems(ActionList actions, GameMap map)
+    {
         Location here = map.locationOf(this);
-        for (Item item : here.getItems()) {
+        for (Item item : here.getItems())
+        {
             actions.add(item.allowableActions(this, here));
         }
     }
@@ -100,7 +111,8 @@ public class Player extends Actor {
      *
      * @return hydration and warmth values included
      */
-    public String statusString() {
+    public String statusString()
+    {
         return super.toString() + "\nHYDRATION: " + this.getAttribute(Statistic.HYDRATION) +
                 "\nWARMTH: " + this.getAttribute(Statistic.WARMTH);
     }
@@ -108,29 +120,54 @@ public class Player extends Actor {
     /**
      * Executes player actions each turn.
      *
-     * @param actions list of possible actions
+     * @param actions    list of possible actions
      * @param lastAction the previous action performed
-     * @param map the current game map player is in
-     * @param display the display system
+     * @param map        the current game map player is in
+     * @param display    the display system
      * @return action this player chooses to perform
      */
     @Override
-    public Action playTurn(ActionList actions, Action lastAction, GameMap map, Display display) {
+    public Action playTurn(ActionList actions, Action lastAction, GameMap map, Display display)
+    {
         Action unconscious = isPlayerConscious(display, map);
-        if (unconscious != null) {
+        if (unconscious != null)
+        {
             return unconscious;
         }
-        decreaseAttributes(lastAction);
+
+        for (Status status : this.statuses()) {
+            display.println(this + status.toString());
+        }
         display.println(this.statusString());
+
+
+        if (this.hasStatus(Freezing.class)){
+            display.println(this + " is frozen!");
+            return this.freeze(this);
+        }
+
+        decreaseAttributes(lastAction);
+
         getLocationItems(actions, map);
 
         // Handle multi-turn Actions
-        if (lastAction.getNextAction() != null) {
+        if (lastAction.getNextAction() != null)
+        {
             return lastAction.getNextAction();
         }
 
         // return/print the console menu
         Menu menu = new Menu(actions);
         return menu.showMenu(this, display);
+    }
+
+    @Override
+    public void burn(int damage) {
+        this.hurt(damage);
+    }
+
+    @Override
+    public Action freeze(GameEntity gameEntity) {
+        return new DoNothingAction();
     }
 }

@@ -1,9 +1,11 @@
 package game.actors;
 
+import edu.monash.fit2099.engine.GameEntity;
 import edu.monash.fit2099.engine.actions.*;
 import edu.monash.fit2099.engine.actors.*;
 import edu.monash.fit2099.engine.actors.attributes.ActorAttributeOperation;
 import edu.monash.fit2099.engine.actors.attributes.BaseAttributes;
+import edu.monash.fit2099.engine.capabilities.Status;
 import edu.monash.fit2099.engine.displays.Display;
 import edu.monash.fit2099.engine.items.Item;
 import edu.monash.fit2099.engine.positions.GameMap;
@@ -11,8 +13,7 @@ import game.actions.AttackAction;
 import game.actions.TameAction;
 import game.actors.attributes.Abilities;
 import game.actors.attributes.Statistic;
-import game.capabilities.CanTame;
-import game.capabilities.Tameable;
+import game.capabilities.*;
 
 import java.util.List;
 import java.util.Random;
@@ -23,9 +24,11 @@ import java.util.TreeMap;
  * Handles logic for taming, actions, and behaviour execution for all
  * subclass that extends Animals class
  */
-public abstract class Animals extends Actor implements Tameable {
+public abstract class Animals extends Actor implements Tameable, Flammable, Freezable
+{
 
     private boolean tamed;
+    protected float tameRate;
 
     private final TreeMap<Integer, Behaviour> behaviours = new TreeMap<>();
 
@@ -36,8 +39,9 @@ public abstract class Animals extends Actor implements Tameable {
      * @param displayChar character display of animal
      * @param hitPoints starting health points
      */
-    public Animals(String name, char displayChar, int hitPoints) {
+    public Animals(String name, char displayChar, int hitPoints, float tameRate) {
         super(name, displayChar, hitPoints);
+        this.tameRate = tameRate;
     }
 
     /**
@@ -53,6 +57,16 @@ public abstract class Animals extends Actor implements Tameable {
      */
     public void clearBehaviours() {
         behaviours.clear();
+    }
+
+    @Override
+    public void burn(int damage) {
+        this.hurt(damage);
+    }
+
+    @Override
+    public Action freeze(GameEntity gameEntity) {
+        return new DoNothingAction();
     }
 
     /**
@@ -86,13 +100,22 @@ public abstract class Animals extends Actor implements Tameable {
      */
     @Override
     public Action playTurn(ActionList actions, Action lastAction, GameMap map, Display display) {
+        for (Status status : this.statuses()) {
+            display.println(this + status.toString());
+        }
+
+        if (hasStatus(Freezing.class)){
+            display.println(this + " is frozen!");
+            return this.freeze(this);
+        }
+
         for (Behaviour behaviour : behaviours.values()) {
             Action action = behaviour.generateAction(this, map);
             if (action != null) {
                 return action;
             }
         }
-        return new DoNothingAction();
+            return new DoNothingAction();
     }
 
     /**
@@ -186,7 +209,7 @@ public abstract class Animals extends Actor implements Tameable {
     @Override
     public boolean attemptTame() {
         Random rand = new Random();
-        return rand.nextDouble() < getTameProbability();
+        return rand.nextDouble() < tameRate;
     }
 
     /**

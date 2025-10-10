@@ -4,12 +4,8 @@ import edu.monash.fit2099.engine.displays.Display;
 import edu.monash.fit2099.engine.positions.DefaultGroundCreator;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.positions.World;
-import game.actors.Bear;
-import game.actors.Deer;
-import game.actors.Player;
-import game.actors.Wolf;
 import game.grounds.*;
-import game.items.TeleCube;
+import game.actors.*;
 
 import java.util.Arrays;
 import java.util.List;
@@ -88,5 +84,6 @@ public class Earth extends World {
         TeleCube.addLocation(gameMap.at(5, 7));
         TeleCube.addLocation(planesMap.at(3, 4));
 
+        gameMap.at(4, 7).addActor(new Dragon());
     }
 }
