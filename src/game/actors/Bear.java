@@ -31,7 +31,7 @@ public class Bear extends Animals {
      * Tames this bear to the specific actor tamer
      * Clear all current behaviours and adds Follow and protect player behaviour.
      *
-     * @param actor player who tamed this bear
+     * @param actor actor who tamed this bear
      */
     @Override
     public void tameBy(Actor actor) {

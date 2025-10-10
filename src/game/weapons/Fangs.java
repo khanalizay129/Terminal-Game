@@ -14,7 +14,6 @@ public class Fangs extends IntrinsicWeapon
      * Constructor for Fangs.
      */
     public Fangs() {
-        super(1, "bites", 50, "Fangs");
+        super(50, "bites", 50, "Fangs");
     }
-    // real dmg 50
 }

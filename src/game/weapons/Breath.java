@@ -14,7 +14,6 @@ public class Breath extends IntrinsicWeapon
      * Constructor for Claw.
      */
     public Breath() {
-        super(1, "blows breath on", 75, "Breath");
+        super(80, "blows breath on", 75, "Breath");
     }
-    // real damage 80
 }

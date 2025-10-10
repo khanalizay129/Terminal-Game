@@ -32,7 +32,7 @@ public class Wolf extends Animals {
      * Tames this wolf to the specific actor tamer
      * Clear all current behaviours and adds Follow and protect player behaviour.
      *
-     * @param actor player who tamed this wolf
+     * @param actor actor who tamed this wolf
      */
     @Override
     public void tameBy(Actor actor) {

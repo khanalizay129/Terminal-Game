@@ -38,7 +38,7 @@ public class Bottle extends Item implements Consumable {
      *
      * @return true if the bottle can still be used, else false
      */
-    public boolean canDrink(){
+    public boolean canDrink() {
         return usesLeft > 0;
     }
 

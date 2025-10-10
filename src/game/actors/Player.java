@@ -32,9 +32,9 @@ public class Player extends Actor implements Freezable, Flammable {
 
     private final int DECREASE_LEVEL = 1;
 
-    private final int STARTING_HYDRATION = 1000; // just for testing, normal is 20
+    private final int STARTING_HYDRATION = 20;
 
-    private final int STARTING_WARMTH = 1000; // just for testing, normal is 30
+    private final int STARTING_WARMTH = 30;
 
 
     /**
@@ -44,8 +44,7 @@ public class Player extends Actor implements Freezable, Flammable {
      * @param displayChar character to represent the player in the UI
      * @param hitPoints   players starting number of hitpoints
      */
-    public Player(String name, char displayChar, int hitPoints)
-    {
+    public Player(String name, char displayChar, int hitPoints) {
         super(name, displayChar, hitPoints);
         this.setIntrinsicWeapon(new BareFist());
         this.addNewStatistic(Statistic.HYDRATION, new BaseActorAttribute(STARTING_HYDRATION));
@@ -63,11 +62,9 @@ public class Player extends Actor implements Freezable, Flammable {
      *
      * @return true if hydration or warmth is less than or equal to 0
      */
-    public Action isPlayerConscious(Display display, GameMap map)
-    {
+    public Action isPlayerConscious(Display display, GameMap map) {
         if (this.getAttribute(Statistic.HYDRATION) <= 0 ||
-                this.getAttribute(Statistic.WARMTH) <= 0)
-        {
+                this.getAttribute(Statistic.WARMTH) <= 0) {
             display.println(this.unconscious(map));
             return new DoNothingAction();
         }
@@ -79,10 +76,8 @@ public class Player extends Actor implements Freezable, Flammable {
      *
      * @param lastAction last action performed
      */
-    public void decreaseAttributes(Action lastAction)
-    {
-        if (lastAction.getNextAction() == null)
-        {
+    public void decreaseAttributes(Action lastAction) {
+        if (lastAction.getNextAction() == null) {
             this.modifyAttribute(Statistic.HYDRATION,
                     ActorAttributeOperation.DECREASE, DECREASE_LEVEL);
             this.modifyAttribute(Statistic.WARMTH,
@@ -97,11 +92,9 @@ public class Player extends Actor implements Freezable, Flammable {
      * @param actions players available actions
      * @param map     current game map
      */
-    public void getLocationItems(ActionList actions, GameMap map)
-    {
+    public void getLocationItems(ActionList actions, GameMap map) {
         Location here = map.locationOf(this);
-        for (Item item : here.getItems())
-        {
+        for (Item item : here.getItems()) {
             actions.add(item.allowableActions(this, here));
         }
     }
@@ -111,8 +104,7 @@ public class Player extends Actor implements Freezable, Flammable {
      *
      * @return hydration and warmth values included
      */
-    public String statusString()
-    {
+    public String statusString() {
         return super.toString() + "\nHYDRATION: " + this.getAttribute(Statistic.HYDRATION) +
                 "\nWARMTH: " + this.getAttribute(Statistic.WARMTH);
     }
@@ -127,11 +119,9 @@ public class Player extends Actor implements Freezable, Flammable {
      * @return action this player chooses to perform
      */
     @Override
-    public Action playTurn(ActionList actions, Action lastAction, GameMap map, Display display)
-    {
+    public Action playTurn(ActionList actions, Action lastAction, GameMap map, Display display) {
         Action unconscious = isPlayerConscious(display, map);
-        if (unconscious != null)
-        {
+        if (unconscious != null) {
             return unconscious;
         }
 
@@ -151,8 +141,7 @@ public class Player extends Actor implements Freezable, Flammable {
         getLocationItems(actions, map);
 
         // Handle multi-turn Actions
-        if (lastAction.getNextAction() != null)
-        {
+        if (lastAction.getNextAction() != null) {
             return lastAction.getNextAction();
         }
 
@@ -161,11 +150,24 @@ public class Player extends Actor implements Freezable, Flammable {
         return menu.showMenu(this, display);
     }
 
+    /**
+     * Deals burn damage to this player.
+     *
+     * @param damage amount of damage to burn
+     */
     @Override
     public void burn(int damage) {
         this.hurt(damage);
     }
 
+    /**
+     * Freezes this player, do nothing action for the current turn.
+     * Returns a DoNothingAction,
+     * so that the player is unable to do anything while frozen.
+     *
+     * @param gameEntity entity being frozen
+     * @return Action representing the freeze effect
+     */
     @Override
     public Action freeze(GameEntity gameEntity) {
         return new DoNothingAction();
