@@ -8,6 +8,7 @@ import edu.monash.fit2099.engine.actors.attributes.BaseAttributes;
 import edu.monash.fit2099.engine.displays.Display;
 import edu.monash.fit2099.engine.items.Item;
 import edu.monash.fit2099.engine.positions.GameMap;
+import edu.monash.fit2099.engine.positions.Location;
 import game.actions.AttackAction;
 import game.actions.TameAction;
 import game.actors.attributes.Abilities;
@@ -91,6 +92,13 @@ public abstract class Animals extends Actor implements Tameable {
     @Override
     public Action playTurn(ActionList actions, Action lastAction, GameMap map, Display display) {
 
+        Location here = map.locationOf(this);
+        if (here == null) {
+            return new DoNothingAction();
+        }
+
+        tickStatuses(here);
+
         decreaseWarmth();
 
         if (this.getAttribute(Statistic.WARMTH) <= 0) {
@@ -105,6 +113,31 @@ public abstract class Animals extends Actor implements Tameable {
             }
         }
         return new DoNothingAction();
+    }
+
+    /**
+     * Runs every turn
+     * Checks if animal have ability to eat, then allow eating of consumables
+     * @param location location of place animal is standing
+     */
+    @Override
+    public void tickStatuses(Location location) {
+        super.tickStatuses(location);
+
+        if (this.hasAbility(Abilities.ANIMAL_CAN_EAT)) {
+            for (Item item : location.getItems()) {
+                if (!item.hasAbility(Abilities.CONSUMABLE)) continue;
+
+                try {
+                    item.getClass()
+                            .getMethod("consumeBy", Actor.class, GameMap.class)
+                            .invoke(item, this, location.map());
+                    break;
+                } catch (Exception e) {
+
+                }
+            }
+        }
     }
 
     /**
