@@ -9,6 +9,7 @@ import game.actors.Deer;
 import game.actors.Player;
 import game.actors.Wolf;
 import game.grounds.*;
+import game.items.TeleCube;
 
 import java.util.Arrays;
 import java.util.List;
@@ -83,6 +84,9 @@ public class Earth extends World {
 
         TeleportationCircle.addLocation(gameMap.at(5, 7));
         TeleportationCircle.addLocation(planesMap.at(3, 4));
+
+        TeleCube.addLocation(gameMap.at(5, 7));
+        TeleCube.addLocation(planesMap.at(3, 4));
 
     }
 }

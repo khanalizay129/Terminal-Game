@@ -13,6 +13,7 @@ import edu.monash.fit2099.engine.displays.Menu;
 import edu.monash.fit2099.engine.positions.Location;
 import game.actors.attributes.Abilities;
 import game.items.Bedroll;
+import game.items.TeleCube;
 import game.weapons.BareFist;
 import game.actors.attributes.Statistic;
 import game.items.Bottle;
@@ -47,6 +48,8 @@ public class Player extends Actor {
         this.addItemToInventory(new Bottle("Bottle", 'o', true));
         this.enableAbility(Abilities.SLEEP);
         this.enableAbility(Abilities.CAN_ATTACK);
+
+        this.addItemToInventory(new TeleCube("TeleCube", '□', true));
     }
 
     /**
