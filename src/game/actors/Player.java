@@ -1,5 +1,6 @@
 package game.actors;
 
+import edu.monash.fit2099.demo.mars.capabilities.Flammable;
 import edu.monash.fit2099.engine.actions.Action;
 import edu.monash.fit2099.engine.actions.ActionList;
 import edu.monash.fit2099.engine.actions.DoNothingAction;
@@ -20,7 +21,7 @@ import game.items.Bottle;
  * Tracking hydration, warmth, and sleep status attributes
  * and manages actions each turn including sleeping and drinking.
  */
-public class Player extends Actor {
+public class Player extends Actor implements Flammable {
 
     private final int DECREASE_LEVEL = 1;
 
@@ -127,5 +128,10 @@ public class Player extends Actor {
         // return/print the console menu
         Menu menu = new Menu(actions);
         return menu.showMenu(this, display);
+    }
+
+    @Override
+    public void burn(int damage) {
+        this.hurt(damage);
     }
 }
