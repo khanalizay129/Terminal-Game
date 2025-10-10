@@ -35,9 +35,9 @@ public abstract class Animals extends Actor implements Tameable {
     /**
      * Constructor for all animals.
      *
-     * @param name name of the animal
+     * @param name        name of the animal
      * @param displayChar character display of animal
-     * @param hitPoints starting health points
+     * @param hitPoints   starting health points
      */
     public Animals(String name, char displayChar, int hitPoints, int warmth) {
 
@@ -83,15 +83,16 @@ public abstract class Animals extends Actor implements Tameable {
     /**
      * Executes animals behaviours each turn.
      *
-     * @param actions list of possible actions
+     * @param actions    list of possible actions
      * @param lastAction the previous action performed
-     * @param map the current game map animal is in
-     * @param display the display system
+     * @param map        the current game map animal is in
+     * @param display    the display system
      * @return action this animal chooses to perform
      */
     @Override
     public Action playTurn(ActionList actions, Action lastAction, GameMap map, Display display) {
-
+        display.println(super.toString());
+        display.println("WARMTH: " + this.getAttribute(Statistic.WARMTH));
         Location here = map.locationOf(this);
         if (here == null) {
             return new DoNothingAction();
@@ -102,8 +103,9 @@ public abstract class Animals extends Actor implements Tameable {
         decreaseWarmth();
 
         if (this.getAttribute(Statistic.WARMTH) <= 0) {
-            unconscious(map);
-
+            display.println(this + " has frozen and died!");
+            map.removeActor(this);
+            return new DoNothingAction();
         }
 
         for (Behaviour behaviour : behaviours.values()) {
@@ -118,6 +120,7 @@ public abstract class Animals extends Actor implements Tameable {
     /**
      * Runs every turn
      * Checks if animal have ability to eat, then allow eating of consumables
+     *
      * @param location location of place animal is standing
      */
     @Override
@@ -144,25 +147,18 @@ public abstract class Animals extends Actor implements Tameable {
      * Decreases warmth level of animal
      */
     public void decreaseWarmth() {
-        if(!coldResistant) {
+        if (!coldResistant) {
             this.modifyAttribute(Statistic.WARMTH, ActorAttributeOperation.DECREASE, 1);
         }
     }
 
     /**
      * Setter for cold resistance
+     *
      * @param coldResistant Boolean value of clod resistance
      */
     public void setColdResistant(boolean coldResistant) {
         this.coldResistant = coldResistant;
-    }
-
-    /**
-     * Checks if animal cold resistant
-     * @return
-     */
-    public boolean isColdResistant() {
-        return coldResistant;
     }
 
 
@@ -170,8 +166,8 @@ public abstract class Animals extends Actor implements Tameable {
      * Returns list of allowable actions from another actor against animal.
      *
      * @param otherActor actor interacting with animal
-     * @param direction direction of the interaction
-     * @param map the game map
+     * @param direction  direction of the interaction
+     * @param map        the game map
      * @return list of available actions
      */
     @Override
@@ -200,6 +196,7 @@ public abstract class Animals extends Actor implements Tameable {
     /**
      * Using super class method in Animal class for Tameable animals to use
      * Used to heal animals
+     *
      * @param amount the health points that the actor receives
      */
     @Override
@@ -210,6 +207,7 @@ public abstract class Animals extends Actor implements Tameable {
     /**
      * Using super class method in Animal class for Tameable animals to use
      * Used to remove items from animals inventory
+     *
      * @param item The Item to remove.
      */
     @Override
@@ -220,9 +218,10 @@ public abstract class Animals extends Actor implements Tameable {
     /**
      * Using super class method in Animal class for Tameable animals to use
      * Used to modify animals attributes
+     *
      * @param attributes attribute to modify
-     * @param operation increase, decrease or update attribute
-     * @param amount amount to modify by
+     * @param operation  increase, decrease or update attribute
+     * @param amount     amount to modify by
      */
     @Override
     public void modifyStatsMaximum(BaseAttributes attributes,
@@ -242,6 +241,7 @@ public abstract class Animals extends Actor implements Tameable {
     /**
      * Using super class method in Animal class for Tameable animals to use
      * Used to check if animal is conscious
+     *
      * @return True if animal health is less than 0, else False
      */
     @Override
@@ -252,6 +252,7 @@ public abstract class Animals extends Actor implements Tameable {
     /**
      * Using super class method in Animal class for Tameable animals to use
      * Used to attempt to tame animal based on its probability of taming rate
+     *
      * @return boolean if taming is successful or not
      */
     @Override
@@ -265,7 +266,9 @@ public abstract class Animals extends Actor implements Tameable {
      * Used to get items from animals inventory and return as a list
      */
     @Override
-    public List <Item> getItemInventory(){
+    public List<Item> getItemInventory() {
         return super.getItemInventory();
     }
+
+
 }
