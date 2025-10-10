@@ -16,4 +16,5 @@ public class Claw extends IntrinsicWeapon
     public Claw() {
         super(1, "claws", 80, "Claw");
     }
+    // real dmg 75
 }

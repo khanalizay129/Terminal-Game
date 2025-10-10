@@ -6,6 +6,7 @@ package game.actors.attributes;
 public enum Statistic {
     HYDRATION,
     WARMTH,
-    SLEEPTURNS,
-    TAMED
+    TAMED,
+    BURNING,
+    FROZEN
 }
