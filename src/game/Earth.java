@@ -8,10 +8,7 @@ import game.actors.Bear;
 import game.actors.Deer;
 import game.actors.Player;
 import game.actors.Wolf;
-import game.grounds.HazelnutTree;
-import game.grounds.Snow;
-import game.grounds.WildAppleTree;
-import game.grounds.YewBerryTree;
+import game.grounds.*;
 
 import java.util.Arrays;
 import java.util.List;
@@ -46,9 +43,9 @@ public class Earth extends World {
 
 
         List<String> map = Arrays.asList(
-                ".......T................................",
+                "...#...T................................",
                 "........................................",
-                "..Y...A.................................",
+                "O.Y...A.................................",
                 "........................................",
                 "........................................",
                 "........................................",
@@ -57,9 +54,21 @@ public class Earth extends World {
                 "........................................",
                 "........................................"
         );
-
         GameMap gameMap = new GameMap("Forest", groundCreator, map);
         this.addGameMap(gameMap);
+
+
+        List<String> planes = Arrays.asList(
+                "....O..........",
+                "...............",
+                ".........#.....",
+                "...............",
+                "..............."
+        );
+        GameMap planesMap = new GameMap("Planes", groundCreator, planes);
+        this.addGameMap(planesMap);
+
+
 
         Player player = new Player("Explorer", 'ඞ', 100);
         this.addPlayer(player, gameMap.at(1, 1));
