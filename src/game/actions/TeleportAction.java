@@ -28,9 +28,8 @@ public class TeleportAction extends Action {
     @Override
     public String execute(Actor actor, GameMap map) {
         teleport.effect(origin, destination); // trigger the consequence of using
-        destination = teleport.onActivation(destination); // use teleportation device
-        destination.getMoveAction(actor, destination.map().toString(), null).execute(actor, map); // update location
-        return "";
+        destination = teleport.onActivation(origin, destination); // use teleportation device
+        return destination.getMoveAction(actor, destination.toString(), null).execute(actor, map); // update location
     }
 
     /**

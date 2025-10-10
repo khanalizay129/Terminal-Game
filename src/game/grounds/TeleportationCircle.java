@@ -10,16 +10,50 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
 
+/**
+ * A teleportation ground that allows actors to teleport between teleportation locations.
+ *
+ * Upon teleportation, a random nearby tile from the origin is set on fire.
+ */
 public class TeleportationCircle extends Ground implements Teleport {
 
-    private final static int RADIUS = 1;
-    private static final ArrayList<Location> locations = new ArrayList<Location>();
+    private static final int RADIUS = 1;
+    private static final ArrayList<Location> locations = new ArrayList<>();
 
-    public TeleportationCircle() {super('O', "Teleportation Circle");}
+    /**
+     * Constructs a Teleportation Circle ground.
+     */
+    public TeleportationCircle() {
+        super('O', "Teleportation Circle");
+    }
 
-    public static void addLocation(Location location) {locations.add(location);}
-    public ArrayList<Location> getDestinations() {return new ArrayList<>(locations);}
+    /**
+     * Adds a location to the list of available teleportation destinations.
+     *
+     * @param location the location to add
+     */
+    public static void addLocation(Location location) {
+        locations.add(location);
+    }
 
+    /**
+     * Returns a list of all teleportation destinations.
+     *
+     * @return a copy of the destination locations
+     */
+    @Override
+    public ArrayList<Location> getDestinations() {
+        return new ArrayList<>(locations);
+    }
+
+    /**
+     * Adds teleportation actions to the actor's available actions.
+     *
+     * @param actor     the actor interacting with this ground
+     * @param location  the location of this ground
+     * @param direction direction to this ground
+     * @return a list of allowable actions including teleportation
+     */
     @Override
     public ActionList allowableActions(Actor actor, Location location, String direction) {
         ActionList actions = super.allowableActions(actor, location, direction);
@@ -27,10 +61,16 @@ public class TeleportationCircle extends Ground implements Teleport {
         return actions;
     }
 
+    /**
+     * Triggers a teleportation side effect.
+     * Sets a random nearby tile at the origin location on fire.
+     *
+     * @param origin      the original location before teleporting
+     * @param destination the destination location after teleporting
+     */
     @Override
     public void effect(Location origin, Location destination) {
         List<Location> nearbyLocations = origin.getNearbyLocations(RADIUS);
-        // chooses random tile near origin to set on fire
         Random random = new Random();
         int randomIndex = random.nextInt(nearbyLocations.size());
         Location randomNearbyLocation = nearbyLocations.get(randomIndex);

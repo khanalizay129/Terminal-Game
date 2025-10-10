@@ -6,6 +6,7 @@ import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.positions.World;
 import game.grounds.*;
 import game.actors.*;
+import game.items.*;
 
 import java.util.Arrays;
 import java.util.List;
