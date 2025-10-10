@@ -41,6 +41,7 @@ public class Earth extends World {
         groundCreator.registerGround('A', HazelnutTree::new);
         groundCreator.registerGround('Y', YewBerryTree::new);
         groundCreator.registerGround('#', Teledoor::new);
+        groundCreator.registerGround('O', TeleportationCircle::new);
 
 
         List<String> map = Arrays.asList(
@@ -79,6 +80,9 @@ public class Earth extends World {
 
         Teledoor.addLocation(gameMap.at(10, 3));
         Teledoor.addLocation(planesMap.at(6, 1));
+
+        TeleportationCircle.addLocation(gameMap.at(5, 7));
+        TeleportationCircle.addLocation(planesMap.at(3, 4));
 
     }
 }
