@@ -36,11 +36,14 @@ public class Caves extends Spawner{
         Location loc = surroundings.get(random.nextInt(surroundings.size()));
 
         Class<? extends Animals> type = spawnable.get(random.nextInt(spawnable.size()));
-        Animals newAnimal = createNewAnimal(type);
-        if (newAnimal != null) {
+
             try {
-                loc.addActor(newAnimal);
-            } catch (edu.monash.fit2099.engine.GameEngineException e) {}
+                Animals newAnimal = createNewAnimal(type);
+                if (newAnimal != null) {
+                    loc.addActor(newAnimal);
                 }
+            } catch (Exception e) {
+
+            }
+        }
     }
-}

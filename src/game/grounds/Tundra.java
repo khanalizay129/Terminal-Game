@@ -37,14 +37,16 @@ public class Tundra extends Spawner{
         Location loc = surroundings.get(random.nextInt(surroundings.size()));
         Class<? extends Animals> type = spawnable.get(random.nextInt(spawnable.size()));
 
-        Animals newAnimal = createNewAnimal(type);
-        if (newAnimal != null) {
-            newAnimal.heal(10);
-            newAnimal.setColdResistant(true);
             try {
-                loc.addActor(newAnimal);
-            } catch (edu.monash.fit2099.engine.GameEngineException e) {}
+                Animals newAnimal = createNewAnimal(type);
+                if (newAnimal != null) {
+                    newAnimal.heal(10);
+                    newAnimal.setColdResistant(true);
+                    loc.addActor(newAnimal);
+                }
+            } catch (Exception e) {
+
+            }
         }
 
     }
-}
