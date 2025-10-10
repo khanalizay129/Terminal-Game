@@ -9,15 +9,14 @@ import game.capabilities.Teleport;
 public class TeleportAction extends Action {
 
     private final Teleport teleport;
-    private final Location destination;
     private final Location origin;
+    private Location destination;
 
     public TeleportAction(Teleport teleport, Location destination, Location origin) {
         this.teleport = teleport;
         this.destination = destination;
         this.origin = origin;
     }
-
 
     /**
      * Perform the Action.
@@ -28,8 +27,9 @@ public class TeleportAction extends Action {
      */
     @Override
     public String execute(Actor actor, GameMap map) {
-            teleport.effect(origin == null ? destination : origin);
-            destination.getMoveAction(actor, (origin == null ? destination : origin).map().toString(), null).execute(actor, map);
+        teleport.effect(origin, destination); // trigger the consequence of using
+        destination = teleport.onActivation(destination); // use teleportation device
+        destination.getMoveAction(actor, destination.map().toString(), null).execute(actor, map); // update location
         return "";
     }
 

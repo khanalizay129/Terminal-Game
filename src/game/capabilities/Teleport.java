@@ -8,23 +8,20 @@ import game.actions.TeleportAction;
 import java.util.ArrayList;
 
 public interface Teleport {
-    public void effect(Location location);
-    public ArrayList<Location> getLocations();
+    public ArrayList<Location> getDestinations();
 
-    default ArrayList<Action> teleportAction(Actor actor, Location origin) {
+    // consequence of using a teleport device
+    default void effect(Location origin, Location destination){}
+
+    // how the device will function
+    default Location onActivation(Location location) {return location;}
+
+    // generating all teleport actions
+    default ArrayList<Action> teleportAction(Location origin) {
         ArrayList<Action> actions = new ArrayList<Action>();
-        for (Location location : getLocations()) {
+        for (Location location : getDestinations()) {
             actions.add(new TeleportAction(this, location, origin));
         }
         return actions;
     }
-
-    default ArrayList<Action> teleportAction(Actor actor) {
-        ArrayList<Action> actions = new ArrayList<Action>();
-        for (Location location : getLocations()) {
-            actions.add(new TeleportAction(this, location, null));
-        }
-        return actions;
-    }
-
 }

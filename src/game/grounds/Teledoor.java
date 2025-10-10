@@ -19,24 +19,22 @@ public class Teledoor extends Ground implements Teleport {
     public static void addLocation(Location location) {
         locations.add(location);
     }
+    public ArrayList<Location> getDestinations() {
+        return locations;
+    }
 
     @Override
     public ActionList allowableActions(Actor actor, Location location, String direction){
         ActionList actions = super.allowableActions(actor, location, direction);
-        actions.add(teleportAction(actor)); // (List<Action> actions) version of add method
+        actions.add(teleportAction(location)); // (List<Action> actions) version of add method
         return actions;
     }
 
     @Override
-    public void effect(Location destination) {
+    public void effect(Location origin, Location destination) {
         List<Location> nearbyLocations = destination.getNearbyLocations(RADIUS);
         for (Location nearbyLocation : nearbyLocations) {
             nearbyLocation.setGround(new Fire(3, 1));
         }
-    }
-
-    @Override
-    public ArrayList<Location> getLocations() {
-        return locations;
     }
 }

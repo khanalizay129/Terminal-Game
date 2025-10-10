@@ -17,36 +17,23 @@ public class TeleportationCircle extends Ground implements Teleport {
 
     public TeleportationCircle() {super('O', "Teleportation Circle");}
 
-    public static void addLocation(Location location) {
-        locations.add(location);
-    }
+    public static void addLocation(Location location) {locations.add(location);}
+    public ArrayList<Location> getDestinations() {return locations;}
 
     @Override
     public ActionList allowableActions(Actor actor, Location location, String direction) {
         ActionList actions = super.allowableActions(actor, location, direction);
-        List<Location> nearbyLocations = location.getNearbyLocations(RADIUS);
-
-        for (Location loc : nearbyLocations) {
-            if (loc.containsAnActor()) {
-                actions.add(teleportAction(actor, location));
-                break;
-            }
-        }
+        actions.add(teleportAction(location));
         return actions;
     }
 
     @Override
-    public void effect(Location location) {
-        List<Location> nearbyLocations = location.getNearbyLocations(RADIUS);
+    public void effect(Location origin, Location destination) {
+        List<Location> nearbyLocations = origin.getNearbyLocations(RADIUS);
         // chooses random tile near origin to set on fire
         Random random = new Random();
         int randomIndex = random.nextInt(nearbyLocations.size());
         Location randomNearbyLocation = nearbyLocations.get(randomIndex);
-        randomNearbyLocation.setGround(new Fire(3));
-    }
-
-    @Override
-    public ArrayList<Location> getLocations() {
-        return locations;
+        randomNearbyLocation.setGround(new Fire(3, 1));
     }
 }
