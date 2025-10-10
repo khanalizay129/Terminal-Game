@@ -38,7 +38,7 @@ public class Deer extends Animals implements Collectible {
      * Tames this Deer to the specific actor tamer
      * Clear all current behaviours and adds Follow and fetch behaviour.
      *
-     * @param actor player who tamed this Deer
+     * @param actor actor who tamed this Deer
      */
     @Override
     public void tameBy(Actor actor) {

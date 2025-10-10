@@ -23,9 +23,9 @@ import java.util.TreeMap;
  * Abstract base class for tameable animals
  * Handles logic for taming, actions, and behaviour execution for all
  * subclass that extends Animals class
+ * Implements Flameable and Freezable as it can be burnt and frozen.
  */
-public abstract class Animals extends Actor implements Tameable, Flammable, Freezable
-{
+public abstract class Animals extends Actor implements Tameable, Flammable, Freezable {
 
     private boolean tamed;
     protected float tameRate;
@@ -59,11 +59,23 @@ public abstract class Animals extends Actor implements Tameable, Flammable, Free
         behaviours.clear();
     }
 
+    /**
+     * Deals burn damage to this animal.
+     * When called, this animal takes a specific amount of
+     * damage and reduce its health by that amount
+     *
+     * @param damage amount of damage to hurt by
+     */
     @Override
     public void burn(int damage) {
         this.hurt(damage);
     }
 
+    /**
+     * Freezes this animal, and skips its turn, doing nothing.
+     * @param gameEntity entity being frozen
+     * @return DoNothingAction to skip turn
+     */
     @Override
     public Action freeze(GameEntity gameEntity) {
         return new DoNothingAction();

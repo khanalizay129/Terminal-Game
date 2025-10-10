@@ -10,6 +10,11 @@ import game.capabilities.*;
 
 import java.util.Random;
 
+/**
+ * Represents the Ice state for a stateful animal
+ * In Ice state, animal freezes all adjacent freezable actors. Frozen actors are frozen for
+ * a random number of turns between 2-10 and just do nothing.
+ */
 public class IceState implements AnimalStates {
 
     private final int MIN_DURATION = 2;
@@ -18,7 +23,15 @@ public class IceState implements AnimalStates {
     private final float FIRE_STATE_RATE = 0.75f;
     private static final Random RANDOM = new Random();
 
-
+    /**
+     * Executes the effect for Ice state.
+     * Freezes all adjacent freezable actors. If animal is tamed,
+     * tamer and other tamed animals wont be frozen.
+     *
+     * @param animal  animal in the Ice state
+     * @param map     current game map
+     * @param display display object for output
+     */
     @Override
     public void executeEffect(StatefulAnimal animal, GameMap map, Display display) {
         Location here = animal.getLocation(map);
@@ -37,8 +50,7 @@ public class IceState implements AnimalStates {
                     target.addStatus(new Freezing(freezable, duration));
                     freezable.freeze(target);
                     display.println(animal + " freezes " + target + " for " + duration + " turns.");
-                }
-                else if (freezable != null && animal.getTamed() &&
+                } else if (freezable != null && animal.getTamed() &&
                         !target.hasAbility(Statistic.TAMED) &&
                         !target.equals(animal.getTamer()) &&
                         !target.hasStatus(Freezing.class)) {
@@ -50,17 +62,32 @@ public class IceState implements AnimalStates {
         }
     }
 
+    /**
+     * Returns the next state for the actor, based on fixed conditions.
+     *   50% chance to transition to WindState
+     *   25% chance to transition to FireState
+     *   25% chance to remain in IceState
+     *
+     * @param actor actor changing states
+     * @return next AnimalStates instance
+     */
     @Override
     public AnimalStates getNextState(Actor actor) {
         float rand = RANDOM.nextFloat();
-        if (rand < WIND_STATE_RATE) {return new WindState();}
-        else if (rand < FIRE_STATE_RATE) {return new FireState();}
-        else return this;
+        if (rand < WIND_STATE_RATE) {
+            return new WindState();
+        } else if (rand < FIRE_STATE_RATE) {
+            return new FireState();
+        } else return this;
     }
 
+    /**
+     * Returns name of Ice state.
+     *
+     * @return string "IceState"
+     */
     @Override
-    public String getName()
-    {
+    public String getName() {
         return "IceState";
     }
 }

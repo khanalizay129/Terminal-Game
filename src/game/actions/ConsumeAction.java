@@ -30,8 +30,7 @@ public class ConsumeAction extends Action {
      * @return result of the action in String
      */
     @Override
-    public String execute(Actor actor, GameMap map)
-    {
+    public String execute(Actor actor, GameMap map) {
         return consumable.consumeBy(actor, map);
     }
 
@@ -42,8 +41,7 @@ public class ConsumeAction extends Action {
      * @return string description of the consume action
      */
     @Override
-    public String menuDescription(Actor actor)
-    {
+    public String menuDescription(Actor actor) {
         return actor + " consumes " + consumable.getClass().getSimpleName();
     }
 }
