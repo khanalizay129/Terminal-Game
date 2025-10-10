@@ -16,12 +16,8 @@ public class Teledoor extends Ground implements Teleport {
 
     public Teledoor() {super('#', "Tele-door");}
 
-    public static void addLocation(Location location) {
-        locations.add(location);
-    }
-    public ArrayList<Location> getDestinations() {
-        return locations;
-    }
+    public static void addLocation(Location location) {locations.add(location);}
+    public ArrayList<Location> getDestinations() {return new ArrayList<>(locations);}
 
     @Override
     public ActionList allowableActions(Actor actor, Location location, String direction){

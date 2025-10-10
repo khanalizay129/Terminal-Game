@@ -41,6 +41,6 @@ public class TeleportAction extends Action {
      */
     @Override
     public String menuDescription(Actor actor) {
-        return "Teleport to " + destination.map().toString() + " with " + teleport.toString();
+        return "Teleport to " + destination.toString() + " with " + teleport.toString();
     }
 }

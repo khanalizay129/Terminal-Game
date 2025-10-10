@@ -18,7 +18,7 @@ public class TeleportationCircle extends Ground implements Teleport {
     public TeleportationCircle() {super('O', "Teleportation Circle");}
 
     public static void addLocation(Location location) {locations.add(location);}
-    public ArrayList<Location> getDestinations() {return locations;}
+    public ArrayList<Location> getDestinations() {return new ArrayList<>(locations);}
 
     @Override
     public ActionList allowableActions(Actor actor, Location location, String direction) {
