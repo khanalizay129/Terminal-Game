@@ -5,6 +5,8 @@ import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.capabilities.Status;
 import edu.monash.fit2099.engine.positions.Ground;
 import edu.monash.fit2099.engine.positions.Location;
+import game.actors.attributes.Abilities;
+import game.actors.attributes.InflictionStatus;
 
 public class BurnStatus implements Status {
     private int duration;
@@ -34,6 +36,7 @@ public class BurnStatus implements Status {
         duration--;
         if (duration <= 0) {
             active = false;
+            actor.disableAbility(InflictionStatus.BURN);
         }
     }
 
@@ -42,7 +45,5 @@ public class BurnStatus implements Status {
         return active && duration > 0;
     }
 
-    public int getDamagePerTurn() {
-        return damagePerTurn;
-    }
+
 }

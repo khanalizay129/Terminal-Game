@@ -4,6 +4,7 @@ import edu.monash.fit2099.engine.GameEntity;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.capabilities.Status;
 import edu.monash.fit2099.engine.positions.Location;
+import game.actors.attributes.InflictionStatus;
 
 public class BleedStatus implements Status {
     private int duration;
@@ -27,6 +28,7 @@ public class BleedStatus implements Status {
         duration--;
         if (duration <= 0) {
             active = false;
+            actor.disableAbility(InflictionStatus.BLEED);
         }
     }
 
@@ -35,7 +37,4 @@ public class BleedStatus implements Status {
         return active && duration > 0;
     }
 
-    public int getDamagePerTurn() {
-        return damagePerTurn;
-    }
 }
