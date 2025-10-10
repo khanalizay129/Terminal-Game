@@ -2,8 +2,14 @@ package game.weapons;
 
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.positions.GameMap;
-import game.actors.attributes.Status;
+import edu.monash.fit2099.engine.positions.Ground;
+import edu.monash.fit2099.engine.positions.Location;
+import game.actions.BurnStatus;
+import game.actors.attributes.InflictionStatus;
+import game.grounds.Dirt;
+import game.grounds.Fire;
 
+import java.util.List;
 import java.util.Random;
 
 public class Torch extends PhysicalWeapon {
@@ -22,8 +28,24 @@ public class Torch extends PhysicalWeapon {
         }
         target.hurt(damage);
         attackString = String.format("%s %s %s for %d damage", attacker, verb, target, damage);
-        target.enableAbility(Status.BURN);
+        target.enableAbility(InflictionStatus.BURN);
+        target.addStatus(new BurnStatus(target, 7, 3));
         String burnResult = "Burn has been inflicted onto " + target;
-        return attackString + burnResult;
+        //Ground around in flames for 5 turns
+        List<Location> burnedGround = map.locationOf(attacker).getNearbyLocations(1);
+        for (Location location: burnedGround) {
+//            map.at(location.x(), location.y()).setGround(new Dirt());
+//            Ground ground = map.at(location.x(), location.y()).getGround();
+//            ground.addStatus(new BurnStatus(ground, 5));
+//            if (!ground.hasStatus(BurnStatus.class)) {
+            location.setGround(new Fire(5,5));
+            }
+//            if (map.getActorAt(location) == attacker && ground.hasStatus(BurnStatus.class)) {
+//                attacker.addStatus(new BurnStatus(attacker, 5, 5));
+//            }
+            return attackString + "\n" + burnResult;
+        }
+
+
     }
-}
+
