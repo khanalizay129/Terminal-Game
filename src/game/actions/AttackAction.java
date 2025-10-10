@@ -2,7 +2,6 @@ package game.actions;
 
 import edu.monash.fit2099.engine.actions.Action;
 import edu.monash.fit2099.engine.actors.Actor;
-import edu.monash.fit2099.engine.items.Item;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.weapons.Weapon;
 import game.weapons.PhysicalWeapon;
@@ -63,7 +62,6 @@ public class AttackAction extends Action {
         if (weapon == null) {
             weapon = actor.getIntrinsicWeapon();
         }
-
         String result = weapon.attack(actor, target, map);
         if (!target.isConscious()) {
             result += "\n" + target.unconscious(actor, map);
