@@ -3,7 +3,12 @@ package game.weapons;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.positions.GameMap;
 import game.actions.BleedStatus;
-import game.actors.attributes.Status;
+import game.actions.FrostbiteStatus;
+import game.actions.PoisonStatus;
+import game.actors.attributes.Abilities;
+import game.actors.attributes.InflictionStatus;
+import game.actors.attributes.WeaponEffect;
+
 import java.util.Random;
 
 public class Axe extends PhysicalWeapon {
@@ -13,6 +18,7 @@ public class Axe extends PhysicalWeapon {
     public Axe(int damage, String verb, int hitRate, String name, char displayChar) {
         super(damage, verb, hitRate, name, displayChar);
         this.bleedRate = 50;
+        this.enableAbility(Abilities.CAN_COAT);
     }
 
 
@@ -39,11 +45,26 @@ public class Axe extends PhysicalWeapon {
         }
         target.hurt(damage);
         attackString = String.format("%s %s %s for %d damage", attacker, verb, target, damage);
+
+        //if weapon is coated
+        if (this.hasAbility(WeaponEffect.CAN_POISON)) {
+            target.enableAbility(InflictionStatus.POISON);
+            target.addStatus(new PoisonStatus(target, 5, 4));
+            System.out.println(target + " is poisoned by yew berry coating");
+        }
+        if (this.hasAbility(WeaponEffect.CAN_FROSTBITE)) {
+            //add check to not affect animals FROM TUNDRA/ with COLD RESISTANCE
+
+            target.enableAbility(InflictionStatus.FROSTBITE);
+            target.addStatus(new FrostbiteStatus(target, 3, 1));
+            System.out.println(target + " is affected by Frostbite from the snow.");
+        }
+
         String bleedResult = "";
         Random random = new Random();
         if (!(random.nextInt(100) >= this.bleedRate)) {
-//            target.enableAbility(Status.BLEED);
-//            target.addStatus(new BleedStatus());
+            target.enableAbility(InflictionStatus.BLEED);
+            target.addStatus(new BleedStatus(target, 2, 10));
             bleedResult =  "Bleed has been inflicted onto " + target;
             return attackString + "\n" + bleedResult;
 
@@ -51,4 +72,6 @@ public class Axe extends PhysicalWeapon {
         bleedResult =  "Bleed has not been inflicted onto "  + target;
         return attackString + "\n" + bleedResult;
     }
+
+
 }
