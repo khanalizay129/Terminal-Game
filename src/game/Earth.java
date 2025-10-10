@@ -4,11 +4,8 @@ import edu.monash.fit2099.engine.displays.Display;
 import edu.monash.fit2099.engine.positions.DefaultGroundCreator;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.positions.World;
+import game.grounds.*;
 import game.actors.*;
-import game.grounds.HazelnutTree;
-import game.grounds.Snow;
-import game.grounds.WildAppleTree;
-import game.grounds.YewBerryTree;
 
 import java.util.Arrays;
 import java.util.List;
@@ -40,12 +37,14 @@ public class Earth extends World {
         groundCreator.registerGround('T', WildAppleTree::new);
         groundCreator.registerGround('A', HazelnutTree::new);
         groundCreator.registerGround('Y', YewBerryTree::new);
+        groundCreator.registerGround('#', Teledoor::new);
+        groundCreator.registerGround('O', TeleportationCircle::new);
 
 
         List<String> map = Arrays.asList(
-                ".......T................................",
+                "...#...T................................",
                 "........................................",
-                "..Y...A.................................",
+                "O.Y...A.................................",
                 "........................................",
                 "........................................",
                 "........................................",
@@ -54,15 +53,37 @@ public class Earth extends World {
                 "........................................",
                 "........................................"
         );
-
         GameMap gameMap = new GameMap("Forest", groundCreator, map);
         this.addGameMap(gameMap);
+
+
+        List<String> planes = Arrays.asList(
+                "....O..........",
+                "...............",
+                ".........#.....",
+                "...............",
+                "..............."
+        );
+        GameMap planesMap = new GameMap("Planes", groundCreator, planes);
+        this.addGameMap(planesMap);
+
+
 
         Player player = new Player("Explorer", 'ඞ', 100);
         this.addPlayer(player, gameMap.at(1, 1));
         gameMap.at(1,3).addActor(new Deer());
         gameMap.at(3,3).addActor(new Wolf());
         gameMap.at(3, 1).addActor(new Bear());
+
+        Teledoor.addLocation(gameMap.at(10, 3));
+        Teledoor.addLocation(planesMap.at(6, 1));
+
+        TeleportationCircle.addLocation(gameMap.at(5, 7));
+        TeleportationCircle.addLocation(planesMap.at(3, 4));
+
+        TeleCube.addLocation(gameMap.at(5, 7));
+        TeleCube.addLocation(planesMap.at(3, 4));
+
         gameMap.at(4, 7).addActor(new Dragon());
     }
 }

@@ -18,6 +18,7 @@ import game.capabilities.Flammable;
 import game.capabilities.Freezable;
 import game.capabilities.Freezing;
 import game.items.Bedroll;
+import game.items.TeleCube;
 import game.weapons.BareFist;
 import game.actors.attributes.Statistic;
 import game.items.Bottle;
@@ -53,6 +54,8 @@ public class Player extends Actor implements Freezable, Flammable {
         this.addItemToInventory(new Bottle("Bottle", 'o', true));
         this.enableAbility(Abilities.SLEEP);
         this.enableAbility(Abilities.CAN_ATTACK);
+
+        this.addItemToInventory(new TeleCube("TeleCube", '□', true));
     }
 
     /**
