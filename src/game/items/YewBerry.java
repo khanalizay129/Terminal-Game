@@ -6,17 +6,18 @@ import edu.monash.fit2099.engine.actors.attributes.ActorAttributeOperation;
 import edu.monash.fit2099.engine.actors.attributes.BaseAttributes;
 import edu.monash.fit2099.engine.items.Item;
 import edu.monash.fit2099.engine.positions.GameMap;
+import edu.monash.fit2099.engine.positions.Ground;
+import game.actions.CoatAction;
 import game.actions.ConsumeAction;
 import game.actors.attributes.Abilities;
-import game.capabilities.CanTame;
-import game.capabilities.Consumable;
-import game.capabilities.Tameable;
+import game.actors.attributes.WeaponEffect;
+import game.capabilities.*;
 
 /**
  * YewBerry item causes the actor to be unconscious when consumed.
  * Also used as a taming item.
  */
-public class YewBerry extends Item implements Consumable, CanTame {
+public class YewBerry extends Item implements Consumable, CanTame, Coatable {
 
     private final int KILL_ANIMAL = 0;
 
@@ -33,13 +34,19 @@ public class YewBerry extends Item implements Consumable, CanTame {
      * Returns a list of actions that can be executed with this item.
      *
      * @param owner actor holding the item
-     * @param map current game map
+     * @param map   current game map
      * @return list of allowable actions
      */
     @Override
     public ActionList allowableActions(Actor owner, GameMap map) {
         ActionList actions = new ActionList();
         actions.add(new ConsumeAction(this));
+        for (Item item: owner.getItemInventory()) {
+            if (item.hasAbility(Abilities.CAN_COAT)) {
+                actions.add(new CoatAction(item, this));
+            }
+        }
+
         return actions;
     }
 
@@ -48,7 +55,7 @@ public class YewBerry extends Item implements Consumable, CanTame {
      * Causes the actor to be unconscious and removes the item from inventory.
      *
      * @param actor actor consuming the berry
-     * @param map game map the actor is in
+     * @param map   game map the actor is in
      * @return description of the result
      */
     @Override
@@ -73,5 +80,19 @@ public class YewBerry extends Item implements Consumable, CanTame {
         return tameable + " eats " + this + " from " + actor +
                 " and fell unconscious.\n" +
                 tameable.unconscious(map);
+    }
+
+    public String coatBy(Actor actor, Item item) {
+        if (item.hasAbility(Abilities.CAN_COAT)) {
+            if (item.hasAbility(WeaponEffect.CAN_FROSTBITE)) {
+                item.disableAbility(WeaponEffect.CAN_FROSTBITE);
+            }
+            actor.removeItemFromInventory(this);
+            item.enableAbility(WeaponEffect.CAN_POISON);
+            return actor + " coats " + item + " with yew berry coating.";
+        }
+
+        return "Item cannot be coated.";
+
     }
 }

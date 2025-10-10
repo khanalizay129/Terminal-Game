@@ -1,5 +1,6 @@
 package game.actors;
 
+import edu.monash.fit2099.demo.mars.capabilities.Flammable;
 import edu.monash.fit2099.engine.actions.Action;
 import edu.monash.fit2099.engine.actions.ActionList;
 import edu.monash.fit2099.engine.actions.DoNothingAction;
@@ -7,10 +8,8 @@ import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.actors.attributes.ActorAttributeOperation;
 import edu.monash.fit2099.engine.actors.attributes.BaseActorAttribute;
 import edu.monash.fit2099.engine.displays.Display;
-import edu.monash.fit2099.engine.items.Item;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.displays.Menu;
-import edu.monash.fit2099.engine.positions.Location;
 import game.actors.attributes.Abilities;
 import game.items.Bedroll;
 import game.weapons.BareFist;
@@ -22,7 +21,7 @@ import game.items.Bottle;
  * Tracking hydration, warmth, and sleep status attributes
  * and manages actions each turn including sleeping and drinking.
  */
-public class Player extends Actor {
+public class Player extends Actor implements Flammable {
 
     private final int DECREASE_LEVEL = 1;
 
@@ -85,12 +84,12 @@ public class Player extends Actor {
      * @param actions players available actions
      * @param map current game map
      */
-    public void getLocationItems(ActionList actions, GameMap map) {
-        Location here = map.locationOf(this);
-        for (Item item : here.getItems()) {
-            actions.add(item.allowableActions(this, here));
-        }
-    }
+//    public void getLocationItems(ActionList actions, GameMap map) {
+//        Location here = map.locationOf(this);
+//        for (Item item : here.getItems()) {
+//            actions.add(item.allowableActions(this, here));
+//        }
+//    }
 
     /**
      * Returns toString of current status of the player
@@ -119,7 +118,7 @@ public class Player extends Actor {
         }
         decreaseAttributes(lastAction);
         display.println(this.statusString());
-        getLocationItems(actions, map);
+//        getLocationItems(actions, map);
 
         // Handle multi-turn Actions
         if (lastAction.getNextAction() != null) {
@@ -129,5 +128,10 @@ public class Player extends Actor {
         // return/print the console menu
         Menu menu = new Menu(actions);
         return menu.showMenu(this, display);
+    }
+
+    @Override
+    public void burn(int damage) {
+        this.hurt(damage);
     }
 }
