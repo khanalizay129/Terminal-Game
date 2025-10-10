@@ -40,6 +40,7 @@ public class Earth extends World {
         groundCreator.registerGround('T', WildAppleTree::new);
         groundCreator.registerGround('A', HazelnutTree::new);
         groundCreator.registerGround('Y', YewBerryTree::new);
+        groundCreator.registerGround('#', Teledoor::new);
 
 
         List<String> map = Arrays.asList(
@@ -75,5 +76,9 @@ public class Earth extends World {
         gameMap.at(1,3).addActor(new Deer());
         gameMap.at(3,3).addActor(new Wolf());
         gameMap.at(3, 1).addActor(new Bear());
+
+        Teledoor.addLocation(gameMap.at(10, 3));
+        Teledoor.addLocation(planesMap.at(6, 1));
+
     }
 }
