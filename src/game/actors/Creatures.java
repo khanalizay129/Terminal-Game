@@ -30,8 +30,8 @@ public abstract class Creatures extends Animals implements StatefulAnimal {
      * @param tameRate    probability of taming creature
      * @param currentState initial state of the creature
      */
-    public Creatures(String name, char displayChar, int hitPoints, float tameRate, AnimalStates currentState) {
-        super(name, displayChar, hitPoints, tameRate);
+    public Creatures(String name, char displayChar, int hitPoints, int warmth, float tameRate, AnimalStates currentState) {
+        super(name, displayChar, hitPoints, warmth, tameRate);
         this.currentState = currentState;
     }
 

@@ -24,7 +24,7 @@ public class Dragon extends Creatures {
      * The dragon starts in the FireState
      */
     public Dragon() {
-        super("Dragon", '@', 300, 0.5f, new FireState());
+        super("Dragon", '@', 300, 50,0.5f, new FireState());
         this.setIntrinsicWeapon(new Breath());
         this.enableAbility(Abilities.CAN_ATTACK);
         addBehaviour(5, new ShootFireballBehaviour(this, SHOOT_BURN_DURATION, SHOOT_DAMAGE));
