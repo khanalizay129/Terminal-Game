@@ -43,6 +43,14 @@ public class AttackAction extends Action {
         this.weapon = null;
     }
 
+    /**
+     * Constructor an AttackAction using the actor's intrinsic weapon.
+     *
+     * @param target the actor to attack
+     * @param direction the direction where the attack should be performed (only
+     * used for display purposes)
+     * @param weapon physical weapon used to attack
+     */
     public AttackAction(Actor target, String direction, PhysicalWeapon weapon) {
         this.target= target;
         this.direction = direction;

@@ -11,6 +11,9 @@ import edu.monash.fit2099.engine.positions.Ground;
  */
 public class Dirt extends Ground {
 
+    /**
+     * Constructor for dirt class
+     */
     public Dirt() {
         super('+', "Dirt");
     }
