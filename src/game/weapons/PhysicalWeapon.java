@@ -53,19 +53,5 @@ public abstract class PhysicalWeapon extends Item implements Weapon {
 
     }
 
-    /**
-     * @param otherActor The actor that can be attacked (the target)
-     * @param location The location of the target actor
-     * @return ActionList containing AttackAction against the target
-     */
-    public ActionList allowableActions(Actor otherActor, Location location) {
-        ActionList actions = new ActionList();
 
-        // The engine automatically prevents self-attack, so we don't need to check here
-        // Add attack action with this weapon against the otherActor
-        String direction = location.toString();
-        actions.add(new AttackAction(otherActor, direction, this));
-
-        return actions;
-    }
 }
