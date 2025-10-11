@@ -14,15 +14,35 @@ import game.actors.attributes.WeaponEffect;
 import java.util.List;
 import java.util.Random;
 
+/**
+ * Type of physical weapon/logic for bow
+ */
 public class Bow extends PhysicalWeapon {
-
+    /**
+     * Gets nearby locations of up to 3 tiles
+     */
     protected final int RADIUS = 3;
 
+    /**
+     * Constructor for bow weapon
+     * @param damage done to target
+     * @param verb actions word describing bow
+     * @param hitRate chance of hitting/ missing
+     * @param name of weapon
+     * @param displayChar display character of weapon
+     */
     public Bow(int damage, String verb, int hitRate, String name, char displayChar) {
         super(damage, verb, hitRate, name, displayChar);
         this.enableAbility(Abilities.CAN_COAT);
     }
 
+    /**
+     * Logic for attacking
+     * @param attacker the actor who performed the attack
+     * @param target   the actor who is the target of the attack
+     * @param map      the map on which the attack was executed
+     * @return String describing the attack
+     */
     public String attack(Actor attacker, Actor target, GameMap map) {
         String attackString = "";
         Random rand = new Random();
@@ -53,6 +73,12 @@ public class Bow extends PhysicalWeapon {
         } return attackString;
     }
 
+    /**
+     * Allowable actions that player can perform
+     * @param owner the actor that owns the item
+     * @param map the map where the actor is performing the action on
+     * @return list of actions
+     */
     public ActionList allowableActions(Actor owner, GameMap map) {
         ActionList actions = new ActionList();
         //add a check within radius of 3 blocks

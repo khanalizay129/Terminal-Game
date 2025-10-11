@@ -10,15 +10,39 @@ import game.actions.AttackAction;
 
 import java.util.Random;
 
+/**
+ * Abstract class defining a physical weapon/
+ */
 public abstract class PhysicalWeapon extends Item implements Weapon {
-
+    /**
+     * Damage done to target
+     */
     protected int damage;
+    /**
+     * Action word describing the actions carried out by weapon
+     */
     protected String verb;
+    /**
+     * Chance of hitting/missing
+     */
     protected int hitRate;
+    /**
+     * Name of weapon
+     */
     protected String name;
+    /**
+     * Display character of weapon
+     */
     protected char displayChar;
 
-
+    /**
+     * Constructor of physical weapon
+     * @param damage Damage done to target
+     * @param verb Action word describing the actions carried out by weapon
+     * @param hitRate Chance of hitting/missing
+     * @param name Name of weapon
+     * @param displayChar Display character of weapon
+     */
     public PhysicalWeapon(int damage, String verb, int hitRate, String name, char displayChar) {
         super(name, displayChar, true);
         this.damage = damage;

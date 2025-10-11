@@ -13,15 +13,32 @@ import game.grounds.Fire;
 import java.util.List;
 import java.util.Random;
 
+/**
+ * Physical weapon type/logic for torch weapon.
+ */
 public class Torch extends PhysicalWeapon  {
 
     private Flammable flammable;
 
-
+    /**
+     * Constructor for torch class
+     * @param damage damage done by weapon
+     * @param verb Action word describing action carried out
+     * @param hitRate Chance of hitting/missing
+     * @param name Name of weapon
+     * @param displayChar Display character of weapon
+     */
     public Torch(int damage, String verb, int hitRate, String name, char displayChar) {
         super(damage, verb, hitRate, name, displayChar);
     }
 
+    /**
+     * Logic for attacking with torch
+     * @param attacker the actor who performed the attack
+     * @param target   the actor who is the target of the attack
+     * @param map      the map on which the attack was executed
+     * @return String value of weapon and what happened
+     */
     public String attack(Actor attacker, Actor target, GameMap map) {
         String attackString = "";
         Random rand = new Random();
@@ -44,6 +61,12 @@ public class Torch extends PhysicalWeapon  {
             return attackString + "\n" + burnResult;
         }
 
+    /**
+     * Allowable actions that can be done by actor
+     * @param owner the actor that owns the item
+     * @param map the map where the actor is performing the action on
+     * @return list of actions
+     */
     public ActionList allowableActions(Actor owner, GameMap map) {
         ActionList actions = new ActionList();
         List<Location> locations = map.locationOf(owner).getNearbyLocations(1);

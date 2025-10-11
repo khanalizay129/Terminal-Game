@@ -15,10 +15,21 @@ import game.actors.attributes.WeaponEffect;
 import java.util.List;
 import java.util.Random;
 
+/**
+ * Physical weapon type/has logic for Axe weapon.
+ */
 public class Axe extends PhysicalWeapon {
 
     private double bleedRate;
 
+    /**
+     * Constructor for Axe class
+     * @param damage damage done to the target
+     * @param verb action word describing what was done
+     * @param hitRate chance of hitting/missing
+     * @param name of weapon
+     * @param displayChar character the axe is displayed as
+     */
     public Axe(int damage, String verb, int hitRate, String name, char displayChar) {
         super(damage, verb, hitRate, name, displayChar);
         this.bleedRate = 50;
@@ -80,6 +91,12 @@ public class Axe extends PhysicalWeapon {
         return attackString + "\n" + bleedResult;
     }
 
+    /**
+     * List of actions allowed by actor to do
+     * @param owner the actor that owns the item
+     * @param map the map where the actor is performing the action on
+     * @return list of actions
+     */
     public ActionList allowableActions(Actor owner, GameMap map) {
         ActionList actions = new ActionList();
         List<Location> locations = map.locationOf(owner).getNearbyLocations(1);
