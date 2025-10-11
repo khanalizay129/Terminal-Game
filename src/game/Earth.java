@@ -93,8 +93,8 @@ public class Earth extends World {
         planesMap.at(4,2).setGround(new Meadows(List.of(Deer.class,Bear.class)));
 
         gameMap.at(1,0).addItem(new Axe(15, "swings axe at", 75, "Axe", 'p'));
-        gameMap.at(1,2).addItem(new Torch(10, "swings torch at", 99, "Torch", 'y')); //was 50
-        gameMap.at(1,1).addItem(new Bow(5, "shoots arrow at", 99, "Bow", 'c')); //was 25
+        gameMap.at(1,2).addItem(new Torch(10, "swings torch at", 50, "Torch", 'y'));
+        gameMap.at(1,1).addItem(new Bow(5, "shoots arrow at", 25, "Bow", 'c'));
 
         Teledoor.addLocation(gameMap.at(10, 3));
         Teledoor.addLocation(planesMap.at(6, 1));
