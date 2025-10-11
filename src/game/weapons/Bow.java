@@ -5,8 +5,8 @@ import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.positions.Location;
 import game.actions.AttackAction;
-import game.actions.FrostbiteStatus;
-import game.actions.PoisonStatus;
+import game.capabilities.FrostbiteStatus;
+import game.capabilities.PoisonStatus;
 import game.actors.attributes.Abilities;
 import game.actors.attributes.InflictionStatus;
 import game.actors.attributes.WeaponEffect;
@@ -42,11 +42,14 @@ public class Bow extends PhysicalWeapon {
             }
             if (this.hasAbility(WeaponEffect.CAN_FROSTBITE)) {
                 //add check to not affect animals FROM TUNDRA/ with COLD RESISTANCE
+            if (!target.hasAbility(Abilities.COLD_RESISTANT)) {
                 target.enableAbility(InflictionStatus.FROSTBITE);
                 target.addStatus(new FrostbiteStatus(target, 3, 1));
                 System.out.println(target + " is affected by Frostbite from the snow.");
             }
+                System.out.println(target + " is immune to Frostbite.");
 
+        }
         } return attackString;
     }
 
@@ -55,7 +58,7 @@ public class Bow extends PhysicalWeapon {
         //add a check within radius of 3 blocks
         List<Location> surroundings = map.locationOf(owner).getNearbyLocations(RADIUS);
         for (Location location : surroundings) {
-            if (location.containsAnActor()) {
+            if (location.containsAnActor() && location.getActor() != owner) {
                 actions.add(new AttackAction(location.getActor(), location.toString(), this));
             }
 

@@ -1,14 +1,18 @@
 package game.weapons;
 
+import edu.monash.fit2099.engine.actions.ActionList;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.positions.GameMap;
-import game.actions.BleedStatus;
-import game.actions.FrostbiteStatus;
-import game.actions.PoisonStatus;
+import edu.monash.fit2099.engine.positions.Location;
+import game.actions.AttackAction;
+import game.capabilities.Bleeding;
+import game.capabilities.FrostbiteStatus;
+import game.capabilities.PoisonStatus;
 import game.actors.attributes.Abilities;
 import game.actors.attributes.InflictionStatus;
 import game.actors.attributes.WeaponEffect;
 
+import java.util.List;
 import java.util.Random;
 
 public class Axe extends PhysicalWeapon {
@@ -54,23 +58,38 @@ public class Axe extends PhysicalWeapon {
         }
         if (this.hasAbility(WeaponEffect.CAN_FROSTBITE)) {
             //add check to not affect animals FROM TUNDRA/ with COLD RESISTANCE
-
+            if (!target.hasAbility(Abilities.COLD_RESISTANT)) {
             target.enableAbility(InflictionStatus.FROSTBITE);
             target.addStatus(new FrostbiteStatus(target, 3, 1));
             System.out.println(target + " is affected by Frostbite from the snow.");
+        }
+            System.out.println(target + " is immune to Frostbite.");
+
         }
 
         String bleedResult = "";
         Random random = new Random();
         if (!(random.nextInt(100) >= this.bleedRate)) {
             target.enableAbility(InflictionStatus.BLEED);
-            target.addStatus(new BleedStatus(target, 2, 10));
+            target.addStatus(new Bleeding(target, 2, 10));
             bleedResult =  "Bleed has been inflicted onto " + target;
             return attackString + "\n" + bleedResult;
 
         }
         bleedResult =  "Bleed has not been inflicted onto "  + target;
         return attackString + "\n" + bleedResult;
+    }
+
+    public ActionList allowableActions(Actor owner, GameMap map) {
+        ActionList actions = new ActionList();
+        List<Location> locations = map.locationOf(owner).getNearbyLocations(1);
+        for (Location location : locations) {
+            if ((location.containsAnActor()) && (location.getActor() != owner)) {
+                Actor otherActor = location.getActor();
+                actions.add(new AttackAction(otherActor, location.toString(), this));
+            }
+        }
+            return actions;
     }
 
 
