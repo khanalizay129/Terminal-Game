@@ -2,6 +2,7 @@ package game.grounds;
 
 import edu.monash.fit2099.engine.positions.Location;
 import game.actors.Animals;
+import game.actors.attributes.Abilities;
 
 import java.util.List;
 
@@ -41,7 +42,7 @@ public class Tundra extends Spawner{
                 Animals newAnimal = createNewAnimal(type);
                 if (newAnimal != null) {
                     newAnimal.heal(10);
-                    newAnimal.setColdResistant(true);
+                    newAnimal.enableAbility(Abilities.COLD_RESISTANT);
                     loc.addActor(newAnimal);
                 }
             } catch (Exception e) {

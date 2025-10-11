@@ -13,5 +13,6 @@ public enum Abilities {
     CAN_SHOOT_FIREBALL,
     CAN_COAT,
     ANIMAL_CAN_EAT,
-    CONSUMABLE
+    CONSUMABLE,
+    COLD_RESISTANT
 }
