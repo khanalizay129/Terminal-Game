@@ -48,7 +48,6 @@ public class ProtectPlayerBehaviour implements Behaviour {
                 }
             }
         }
-
         return null;
     }
 }

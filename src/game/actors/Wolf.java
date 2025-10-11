@@ -15,14 +15,12 @@ import game.weapons.Fangs;
  */
 public class Wolf extends Animals {
 
-    private final double TAME_RATE = 0.7;
-
     /**
      * Constructs a Wolf with starting behaviours and statistics
      * Wolf starts with 100 hit points, have fangs weapon and can attack and wander around
      */
     public Wolf() {
-        super("Wolf", 'e', 100, 25);
+        super("Wolf", 'e', 100, 25,.7f);
         this.setIntrinsicWeapon(new Fangs());
         this.enableAbility(Abilities.CAN_ATTACK);
         setTamed(false);
@@ -31,19 +29,10 @@ public class Wolf extends Animals {
     }
 
     /**
-     * Gets probability of taming this animal
-     * @return probability of taming
-     */
-    @Override
-    public double getTameProbability() {
-        return TAME_RATE;
-    }
-
-    /**
      * Tames this wolf to the specific actor tamer
      * Clear all current behaviours and adds Follow and protect player behaviour.
      *
-     * @param actor player who tamed this wolf
+     * @param actor actor who tamed this wolf
      */
     @Override
     public void tameBy(Actor actor) {

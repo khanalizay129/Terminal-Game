@@ -4,6 +4,7 @@ import edu.monash.fit2099.engine.actions.Action;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.weapons.Weapon;
+import game.weapons.PhysicalWeapon;
 
 /**
  * Class representing an action to attack Note that the attacker must have a
@@ -39,6 +40,13 @@ public class AttackAction extends Action {
     public AttackAction(Actor target, String direction) {
         this.target = target;
         this.direction = direction;
+        this.weapon = null;
+    }
+
+    public AttackAction(Actor target, String direction, PhysicalWeapon weapon) {
+        this.target= target;
+        this.direction = direction;
+        this.weapon = weapon;
     }
 
     /**
@@ -54,7 +62,6 @@ public class AttackAction extends Action {
         if (weapon == null) {
             weapon = actor.getIntrinsicWeapon();
         }
-
         String result = weapon.attack(actor, target, map);
         if (!target.isConscious()) {
             result += "\n" + target.unconscious(actor, map);

@@ -22,8 +22,6 @@ import java.util.List;
  */
 public class Deer extends Animals implements Collectible {
 
-    private final double TAME_RATE = 0.8;
-
     private int counter = 0;
 
     /**
@@ -31,26 +29,16 @@ public class Deer extends Animals implements Collectible {
      * Deers start with 50 hit points and start with WanderBehaviour
      */
     public Deer() {
-        super("Deer", 'd', 50, 10);
+        super("Deer", 'd', 50, 10,.8f);
         this.setTamed(false);
         addBehaviour(0, new WanderBehaviour());
-    }
-
-    /**
-     * Gets probability of taming this animal
-     *
-     * @return probability of taming
-     */
-    @Override
-    public double getTameProbability() {
-        return TAME_RATE;
     }
 
     /**
      * Tames this Deer to the specific actor tamer
      * Clear all current behaviours and adds Follow and fetch behaviour.
      *
-     * @param actor player who tamed this Deer
+     * @param actor actor who tamed this Deer
      */
     @Override
     public void tameBy(Actor actor) {

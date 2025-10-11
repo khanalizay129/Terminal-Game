@@ -14,15 +14,12 @@ import game.weapons.Claw;
  * Once tamed, it will follow and protect the player.
  */
 public class Bear extends Animals {
-
-    private final double TAME_RATE = 0.5;
-
     /**
      * Constructs a Bear with starting behaviours and statistics
      * Bear starts with 200 hit points, have claw weapon and can attack and wander around
      */
     public Bear() {
-        super("Bear", 'B', 200, 50);
+        super("Bear", 'B', 200, 50,.5f);
         this.setIntrinsicWeapon(new Claw());
         this.enableAbility(Abilities.CAN_ATTACK);
         setTamed(false);
@@ -31,19 +28,10 @@ public class Bear extends Animals {
     }
 
     /**
-     * Gets probability of taming this animal
-     * @return probability of taming
-     */
-    @Override
-    public double getTameProbability() {
-        return TAME_RATE;
-    }
-
-    /**
      * Tames this bear to the specific actor tamer
      * Clear all current behaviours and adds Follow and protect player behaviour.
      *
-     * @param actor player who tamed this bear
+     * @param actor actor who tamed this bear
      */
     @Override
     public void tameBy(Actor actor) {

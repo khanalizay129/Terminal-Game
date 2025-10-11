@@ -27,8 +27,7 @@ public class Bedroll extends Item implements Sleepable {
      * @param displayChar character used to represent the bedroll
      * @param portable whether the bedroll can be picked up
      */
-    public Bedroll(String name, char displayChar, boolean portable)
-    {
+    public Bedroll(String name, char displayChar, boolean portable) {
         super(name, displayChar, portable);
     }
 
@@ -37,7 +36,7 @@ public class Bedroll extends Item implements Sleepable {
      *
      * @return number of turns to sleep
      */
-    public int getSleepDuration(){
+    public int getSleepDuration() {
         return new Random().nextInt(MIN_SLEEP,MAX_SLEEP);
     }
 

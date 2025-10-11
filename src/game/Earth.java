@@ -9,6 +9,9 @@ import game.actors.Deer;
 import game.actors.Player;
 import game.actors.Wolf;
 import game.grounds.*;
+import game.grounds.*;
+import game.actors.*;
+import game.items.*;
 
 import java.util.Arrays;
 import java.util.List;
@@ -40,6 +43,8 @@ public class Earth extends World {
         groundCreator.registerGround('T', WildAppleTree::new);
         groundCreator.registerGround('A', HazelnutTree::new);
         groundCreator.registerGround('Y', YewBerryTree::new);
+        groundCreator.registerGround('#', Teledoor::new);
+        groundCreator.registerGround('O', TeleportationCircle::new);
 
 
         List<String> map = Arrays.asList(
@@ -48,7 +53,7 @@ public class Earth extends World {
                 "..Y...A.................................",
                 "........................................",
                 "........................................",
-                ".....T..................................",
+                "........................................",
                 "........................................",
                 "........................................",
                 "........................................",
@@ -57,6 +62,19 @@ public class Earth extends World {
 
         GameMap gameMap = new GameMap("Forest", groundCreator, map);
         this.addGameMap(gameMap);
+
+
+        List<String> planes = Arrays.asList(
+                "....O..........",
+                "...............",
+                ".........#.....",
+                "...............",
+                "..............."
+        );
+        GameMap planesMap = new GameMap("Planes", groundCreator, planes);
+        this.addGameMap(planesMap);
+
+
 
         Player player = new Player("Explorer", 'ඞ', 100);
         this.addPlayer(player, gameMap.at(1, 1));
@@ -67,5 +85,19 @@ public class Earth extends World {
         gameMap.at(10,9).setGround(new Caves(List.of(Bear.class, Wolf.class, Deer.class)));
         gameMap.at(7,5).setGround(new Meadows(List.of(Deer.class)));
 
+        gameMap.at(1,0).addItem(new Axe(15, "swings axe at", 75, "Axe", 'p'));
+        gameMap.at(1,2).addItem(new Torch(10, "swings torch at", 99, "Torch", 'y')); //was 50
+        gameMap.at(1,1).addItem(new Bow(5, "shoots arrow at", 99, "Bow", 'c')); //was 25
+
+        Teledoor.addLocation(gameMap.at(10, 3));
+        Teledoor.addLocation(planesMap.at(6, 1));
+
+        TeleportationCircle.addLocation(gameMap.at(5, 7));
+        TeleportationCircle.addLocation(planesMap.at(3, 4));
+
+        TeleCube.addLocation(gameMap.at(5, 7));
+        TeleCube.addLocation(planesMap.at(3, 4));
+
+        gameMap.at(4, 7).addActor(new Dragon());
     }
 }

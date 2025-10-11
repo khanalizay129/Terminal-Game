@@ -1,10 +1,12 @@
 package game.actors;
 
+import edu.monash.fit2099.engine.GameEntity;
 import edu.monash.fit2099.engine.actions.*;
 import edu.monash.fit2099.engine.actors.*;
 import edu.monash.fit2099.engine.actors.attributes.ActorAttributeOperation;
 import edu.monash.fit2099.engine.actors.attributes.BaseActorAttribute;
 import edu.monash.fit2099.engine.actors.attributes.BaseAttributes;
+import edu.monash.fit2099.engine.capabilities.Status;
 import edu.monash.fit2099.engine.displays.Display;
 import edu.monash.fit2099.engine.items.Item;
 import edu.monash.fit2099.engine.positions.GameMap;
@@ -13,8 +15,7 @@ import game.actions.AttackAction;
 import game.actions.TameAction;
 import game.actors.attributes.Abilities;
 import game.actors.attributes.Statistic;
-import game.capabilities.CanTame;
-import game.capabilities.Tameable;
+import game.capabilities.*;
 
 import java.util.List;
 import java.util.Random;
@@ -24,10 +25,12 @@ import java.util.TreeMap;
  * Abstract base class for tameable animals
  * Handles logic for taming, actions, and behaviour execution for all
  * subclass that extends Animals class
+ * Implements Flameable and Freezable as it can be burnt and frozen.
  */
-public abstract class Animals extends Actor implements Tameable {
+public abstract class Animals extends Actor implements Tameable, Flammable, Freezable {
 
     private boolean tamed;
+    protected float tameRate;
 
     private final TreeMap<Integer, Behaviour> behaviours = new TreeMap<>();
     private boolean coldResistant = false;
@@ -35,14 +38,14 @@ public abstract class Animals extends Actor implements Tameable {
     /**
      * Constructor for all animals.
      *
-     * @param name        name of the animal
+     * @param name name of the animal
      * @param displayChar character display of animal
-     * @param hitPoints   starting health points
+     * @param hitPoints starting health points
      */
-    public Animals(String name, char displayChar, int hitPoints, int warmth) {
-
+    public Animals(String name, char displayChar, int hitPoints, int warmth, float tameRate) {
         super(name, displayChar, hitPoints);
         this.addNewStatistic(Statistic.WARMTH, new BaseActorAttribute(warmth));
+        this.tameRate = tameRate;
     }
 
     /**
@@ -58,6 +61,28 @@ public abstract class Animals extends Actor implements Tameable {
      */
     public void clearBehaviours() {
         behaviours.clear();
+    }
+
+    /**
+     * Deals burn damage to this animal.
+     * When called, this animal takes a specific amount of
+     * damage and reduce its health by that amount
+     *
+     * @param damage amount of damage to hurt by
+     */
+    @Override
+    public void burn(int damage) {
+        this.hurt(damage);
+    }
+
+    /**
+     * Freezes this animal, and skips its turn, doing nothing.
+     * @param gameEntity entity being frozen
+     * @return DoNothingAction to skip turn
+     */
+    @Override
+    public Action freeze(GameEntity gameEntity) {
+        return new DoNothingAction();
     }
 
     /**
@@ -83,10 +108,10 @@ public abstract class Animals extends Actor implements Tameable {
     /**
      * Executes animals behaviours each turn.
      *
-     * @param actions    list of possible actions
+     * @param actions list of possible actions
      * @param lastAction the previous action performed
-     * @param map        the current game map animal is in
-     * @param display    the display system
+     * @param map the current game map animal is in
+     * @param display the display system
      * @return action this animal chooses to perform
      */
     @Override
@@ -108,13 +133,22 @@ public abstract class Animals extends Actor implements Tameable {
             return new DoNothingAction();
         }
 
+        for (Status status : this.statuses()) {
+            display.println(this + status.toString());
+        }
+
+        if (hasStatus(Freezing.class)){
+            display.println(this + " is frozen!");
+            return this.freeze(this);
+        }
+
         for (Behaviour behaviour : behaviours.values()) {
             Action action = behaviour.generateAction(this, map);
             if (action != null) {
                 return action;
             }
         }
-        return new DoNothingAction();
+            return new DoNothingAction();
     }
 
     /**
@@ -166,8 +200,8 @@ public abstract class Animals extends Actor implements Tameable {
      * Returns list of allowable actions from another actor against animal.
      *
      * @param otherActor actor interacting with animal
-     * @param direction  direction of the interaction
-     * @param map        the game map
+     * @param direction direction of the interaction
+     * @param map the game map
      * @return list of available actions
      */
     @Override
@@ -196,7 +230,6 @@ public abstract class Animals extends Actor implements Tameable {
     /**
      * Using super class method in Animal class for Tameable animals to use
      * Used to heal animals
-     *
      * @param amount the health points that the actor receives
      */
     @Override
@@ -207,7 +240,6 @@ public abstract class Animals extends Actor implements Tameable {
     /**
      * Using super class method in Animal class for Tameable animals to use
      * Used to remove items from animals inventory
-     *
      * @param item The Item to remove.
      */
     @Override
@@ -218,10 +250,9 @@ public abstract class Animals extends Actor implements Tameable {
     /**
      * Using super class method in Animal class for Tameable animals to use
      * Used to modify animals attributes
-     *
      * @param attributes attribute to modify
-     * @param operation  increase, decrease or update attribute
-     * @param amount     amount to modify by
+     * @param operation increase, decrease or update attribute
+     * @param amount amount to modify by
      */
     @Override
     public void modifyStatsMaximum(BaseAttributes attributes,
@@ -241,7 +272,6 @@ public abstract class Animals extends Actor implements Tameable {
     /**
      * Using super class method in Animal class for Tameable animals to use
      * Used to check if animal is conscious
-     *
      * @return True if animal health is less than 0, else False
      */
     @Override
@@ -252,13 +282,12 @@ public abstract class Animals extends Actor implements Tameable {
     /**
      * Using super class method in Animal class for Tameable animals to use
      * Used to attempt to tame animal based on its probability of taming rate
-     *
      * @return boolean if taming is successful or not
      */
     @Override
     public boolean attemptTame() {
         Random rand = new Random();
-        return rand.nextDouble() < getTameProbability();
+        return rand.nextDouble() < tameRate;
     }
 
     /**
@@ -269,6 +298,4 @@ public abstract class Animals extends Actor implements Tameable {
     public List<Item> getItemInventory() {
         return super.getItemInventory();
     }
-
-
 }
