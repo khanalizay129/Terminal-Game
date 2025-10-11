@@ -1,4 +1,4 @@
-package game.actions;
+package game.capabilities;
 
 import edu.monash.fit2099.engine.GameEntity;
 import edu.monash.fit2099.engine.actors.Actor;
@@ -6,13 +6,13 @@ import edu.monash.fit2099.engine.capabilities.Status;
 import edu.monash.fit2099.engine.positions.Location;
 import game.actors.attributes.InflictionStatus;
 
-public class BleedStatus implements Status {
+public class Bleeding implements Status {
     private int duration;
     private final int damagePerTurn;
     private boolean active;
     private Actor actor;
 
-    public BleedStatus(Actor actor, int duration, int damagePerTurn) {
+    public Bleeding(Actor actor, int duration, int damagePerTurn) {
         this.duration = duration;
         this.damagePerTurn = damagePerTurn;
         this.active = true;

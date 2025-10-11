@@ -1,21 +1,21 @@
-package game.actions;
+package game.capabilities;
 
 import edu.monash.fit2099.engine.GameEntity;
 import edu.monash.fit2099.engine.actors.Actor;
+import edu.monash.fit2099.engine.actors.attributes.ActorAttributeOperation;
 import edu.monash.fit2099.engine.capabilities.Status;
-import edu.monash.fit2099.engine.positions.Ground;
 import edu.monash.fit2099.engine.positions.Location;
 import game.actors.attributes.InflictionStatus;
-import game.capabilities.Coatable;
+import game.actors.attributes.Statistic;
 
-public class PoisonStatus implements Status {
+public class FrostbiteStatus implements Status {
     private int duration;
     private int damagePerTurn;
     private boolean active;
     private Actor actor;
-    private Coatable coating;
+//    private Ground ground;
 
-    public PoisonStatus(Actor actor, int duration, int damagePerTurn) {
+    public FrostbiteStatus(Actor actor, int duration, int damagePerTurn) {
         this.duration = duration;
         this.damagePerTurn = damagePerTurn;
         this.active = true;
@@ -23,16 +23,17 @@ public class PoisonStatus implements Status {
     }
 
 
+
     @Override
     public void tickStatus(GameEntity entity, Location location) {
         if (!active || duration <= 0) return;
-        actor.hurt(damagePerTurn);
-        System.out.println(actor + " suffers "  + damagePerTurn + " poison damage");
+        actor.modifyAttribute(Statistic.WARMTH, ActorAttributeOperation.DECREASE, damagePerTurn);
+        System.out.println(actor + " feels cold");
 
         duration--;
         if (duration <= 0) {
             active = false;
-            actor.disableAbility(InflictionStatus.POISON);
+            actor.disableAbility(InflictionStatus.FROSTBITE);
         }
     }
 
