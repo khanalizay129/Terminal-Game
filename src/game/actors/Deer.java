@@ -29,7 +29,7 @@ public class Deer extends Animals implements Collectible {
      * Deers start with 50 hit points and start with WanderBehaviour
      */
     public Deer() {
-        super("Dear", 'd', 50, .8f);
+        super("Deer", 'd', 50, 10,.8f);
         this.setTamed(false);
         addBehaviour(0, new WanderBehaviour());
     }
@@ -38,7 +38,7 @@ public class Deer extends Animals implements Collectible {
      * Tames this Deer to the specific actor tamer
      * Clear all current behaviours and adds Follow and fetch behaviour.
      *
-     * @param actor player who tamed this Deer
+     * @param actor actor who tamed this Deer
      */
     @Override
     public void tameBy(Actor actor) {

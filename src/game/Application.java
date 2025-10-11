@@ -24,6 +24,7 @@ public class Application {
                 }
             }
             earth.constructWorld();
+
             earth.run();
         } catch (Exception e) {
             // General exception, to help debugging.

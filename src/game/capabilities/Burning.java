@@ -5,8 +5,9 @@ import edu.monash.fit2099.engine.capabilities.Status;
 import edu.monash.fit2099.engine.positions.Location;
 
 /**
- * Represents a burning status effect applied to a Flammable object.
- * This effect deals damage over time for a specified duration.
+ * Burning status effect applied to a flammable gameentity.
+ * Applies damage each turn for a specific duration. The status is removed
+ * once the duration reaches zero.
  */
 public class Burning implements Status {
 
@@ -15,11 +16,11 @@ public class Burning implements Status {
     private int damage;
 
     /**
-     * Constructs a Burning effect.
+     * Constructs a new Burning status.
      *
-     * @param flammable the object that can be burned
-     * @param duration  the number of turns the effect lasts
-     * @param damage    the damage dealt per turn
+     * @param flammable flammable entity burnt
+     * @param duration  number of turns the effect lasts
+     * @param damage    amount of damage per turn
      */
     public Burning(Flammable flammable, int duration, int damage) {
         this.flammable = flammable;
@@ -28,10 +29,10 @@ public class Burning implements Status {
     }
 
     /**
-     * Applies burning damage to the flammable object each turn and decreases duration.
+     * Applies the burning effect to the entity each turn, reducing the duration by 1
      *
-     * @param gameEntity the game entity affected (not used directly)
-     * @param location   the location of the entity (not used directly)
+     * @param gameEntity entity affected by the status
+     * @param location   location of the entity
      */
     @Override
     public void tickStatus(GameEntity gameEntity, Location location) {
@@ -42,9 +43,9 @@ public class Burning implements Status {
     }
 
     /**
-     * Checks if the burning effect is still active.
+     * Returns if the burning status is still active.
      *
-     * @return true if duration is greater than 0, false otherwise
+     * @return true if duration is greater than zero; else false
      */
     @Override
     public boolean isStatusActive() {
@@ -52,9 +53,9 @@ public class Burning implements Status {
     }
 
     /**
-     * Returns a string representation of the burning effect.
+     * Returns string representation of burning status effect.
      *
-     * @return a string describing the damage and remaining duration
+     * @return string describing the effect, remaining damage, and turns
      */
     @Override
     public String toString() {

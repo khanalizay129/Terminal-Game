@@ -29,6 +29,7 @@ public class Hazelnut extends Item implements Consumable, CanTame {
     public Hazelnut() {
         super("Hazelnut", 'n', true);
         this.enableAbility(Abilities.CAN_TAME);
+        this.enableAbility(Abilities.CONSUMABLE);
     }
 
     /**
@@ -57,7 +58,11 @@ public class Hazelnut extends Item implements Consumable, CanTame {
         actor.modifyStatsMaximum(BaseAttributes.HEALTH,
                 ActorAttributeOperation.INCREASE,  INCREASE_MAX_HEALTH);
 
-        actor.removeItemFromInventory(this);
+        if (actor.getItemInventory().contains(this)) {
+            actor.removeItemFromInventory(this);
+        } else {
+            map.locationOf(actor).removeItem(this);
+        }
 
         return actor + " eats the " + this + " and increases their maximum health by "
                 + INCREASE_MAX_HEALTH + ".";

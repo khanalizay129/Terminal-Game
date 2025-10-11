@@ -4,9 +4,17 @@ import edu.monash.fit2099.engine.displays.Display;
 import edu.monash.fit2099.engine.positions.DefaultGroundCreator;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.positions.World;
+import game.actors.Bear;
+import game.actors.Deer;
+import game.actors.Player;
+import game.actors.Wolf;
+import game.grounds.*;
 import game.grounds.*;
 import game.actors.*;
 import game.items.*;
+import game.weapons.Axe;
+import game.weapons.Bow;
+import game.weapons.Torch;
 
 import java.util.Arrays;
 import java.util.List;
@@ -73,9 +81,17 @@ public class Earth extends World {
 
         Player player = new Player("Explorer", 'ඞ', 100);
         this.addPlayer(player, gameMap.at(1, 1));
-        gameMap.at(1,3).addActor(new Deer());
-        gameMap.at(3,3).addActor(new Wolf());
-        gameMap.at(3, 1).addActor(new Bear());
+        //gameMap.at(1,3).addActor(new Deer());
+        //gameMap.at(3,3).addActor(new Wolf());
+        //gameMap.at(3, 1).addActor(new Bear());
+        gameMap.at(10,5).setGround(new Tundra(List.of(Bear.class)));
+        gameMap.at(10,9).setGround(new Caves(List.of(Bear.class, Wolf.class, Deer.class)));
+        gameMap.at(7,5).setGround(new Meadows(List.of(Deer.class)));
+
+        planesMap.at(2,4).setGround(new Tundra(List.of(Wolf.class)));
+        planesMap.at(2,3).setGround(new Caves(List.of(Bear.class,Wolf.class)));
+        planesMap.at(4,2).setGround(new Meadows(List.of(Deer.class,Bear.class)));
+
         gameMap.at(1,0).addItem(new Axe(15, "swings axe at", 75, "Axe", 'p'));
         gameMap.at(1,2).addItem(new Torch(10, "swings torch at", 99, "Torch", 'y')); //was 50
         gameMap.at(1,1).addItem(new Bow(5, "shoots arrow at", 99, "Bow", 'c')); //was 25

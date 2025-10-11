@@ -10,6 +10,9 @@ public enum Abilities {
     CAN_ATTACK,
     CAN_TAME,
     CAN_FETCH,
-    CAN_SHOOT_FIREBALL
-    CAN_COAT
+    CAN_SHOOT_FIREBALL,
+    CAN_COAT,
+    ANIMAL_CAN_EAT,
+    CONSUMABLE,
+    COLD_RESISTANT
 }

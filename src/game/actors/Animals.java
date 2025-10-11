@@ -4,11 +4,13 @@ import edu.monash.fit2099.engine.GameEntity;
 import edu.monash.fit2099.engine.actions.*;
 import edu.monash.fit2099.engine.actors.*;
 import edu.monash.fit2099.engine.actors.attributes.ActorAttributeOperation;
+import edu.monash.fit2099.engine.actors.attributes.BaseActorAttribute;
 import edu.monash.fit2099.engine.actors.attributes.BaseAttributes;
 import edu.monash.fit2099.engine.capabilities.Status;
 import edu.monash.fit2099.engine.displays.Display;
 import edu.monash.fit2099.engine.items.Item;
 import edu.monash.fit2099.engine.positions.GameMap;
+import edu.monash.fit2099.engine.positions.Location;
 import game.actions.AttackAction;
 import game.actions.TameAction;
 import game.actors.attributes.Abilities;
@@ -23,9 +25,9 @@ import java.util.TreeMap;
  * Abstract base class for tameable animals
  * Handles logic for taming, actions, and behaviour execution for all
  * subclass that extends Animals class
+ * Implements Flameable and Freezable as it can be burnt and frozen.
  */
-public abstract class Animals extends Actor implements Tameable, Flammable, Freezable
-{
+public abstract class Animals extends Actor implements Tameable, Flammable, Freezable {
 
     private boolean tamed;
     protected float tameRate;
@@ -39,8 +41,9 @@ public abstract class Animals extends Actor implements Tameable, Flammable, Free
      * @param displayChar character display of animal
      * @param hitPoints starting health points
      */
-    public Animals(String name, char displayChar, int hitPoints, float tameRate) {
+    public Animals(String name, char displayChar, int hitPoints, int warmth, float tameRate) {
         super(name, displayChar, hitPoints);
+        this.addNewStatistic(Statistic.WARMTH, new BaseActorAttribute(warmth));
         this.tameRate = tameRate;
     }
 
@@ -59,11 +62,23 @@ public abstract class Animals extends Actor implements Tameable, Flammable, Free
         behaviours.clear();
     }
 
+    /**
+     * Deals burn damage to this animal.
+     * When called, this animal takes a specific amount of
+     * damage and reduce its health by that amount
+     *
+     * @param damage amount of damage to hurt by
+     */
     @Override
     public void burn(int damage) {
         this.hurt(damage);
     }
 
+    /**
+     * Freezes this animal, and skips its turn, doing nothing.
+     * @param gameEntity entity being frozen
+     * @return DoNothingAction to skip turn
+     */
     @Override
     public Action freeze(GameEntity gameEntity) {
         return new DoNothingAction();
@@ -100,6 +115,23 @@ public abstract class Animals extends Actor implements Tameable, Flammable, Free
      */
     @Override
     public Action playTurn(ActionList actions, Action lastAction, GameMap map, Display display) {
+        display.println(super.toString());
+        display.println("WARMTH: " + this.getAttribute(Statistic.WARMTH));
+        Location here = map.locationOf(this);
+        if (here == null) {
+            return new DoNothingAction();
+        }
+
+        tickStatuses(here);
+
+        decreaseWarmth();
+
+        if (this.getAttribute(Statistic.WARMTH) <= 0) {
+            display.println(this + " has frozen and died!");
+            map.removeActor(this);
+            return new DoNothingAction();
+        }
+
         for (Status status : this.statuses()) {
             display.println(this + status.toString());
         }
@@ -117,6 +149,42 @@ public abstract class Animals extends Actor implements Tameable, Flammable, Free
         }
             return new DoNothingAction();
     }
+
+    /**
+     * Runs every turn
+     * Checks if animal have ability to eat, then allow eating of consumables
+     *
+     * @param location location of place animal is standing
+     */
+    @Override
+    public void tickStatuses(Location location) {
+        super.tickStatuses(location);
+
+        if (this.hasAbility(Abilities.ANIMAL_CAN_EAT)) {
+            for (Item item : location.getItems()) {
+                if (!item.hasAbility(Abilities.CONSUMABLE)) continue;
+
+                try {
+                    item.getClass()
+                            .getMethod("consumeBy", Actor.class, GameMap.class)
+                            .invoke(item, this, location.map());
+                    break;
+                } catch (Exception e) {
+
+                }
+            }
+        }
+    }
+
+    /**
+     * Decreases warmth level of animal
+     */
+    public void decreaseWarmth() {
+        if (!this.hasAbility(Abilities.COLD_RESISTANT)) {
+            this.modifyAttribute(Statistic.WARMTH, ActorAttributeOperation.DECREASE, 1);
+        }
+    }
+
 
     /**
      * Returns list of allowable actions from another actor against animal.
@@ -217,7 +285,7 @@ public abstract class Animals extends Actor implements Tameable, Flammable, Free
      * Used to get items from animals inventory and return as a list
      */
     @Override
-    public List <Item> getItemInventory(){
+    public List<Item> getItemInventory() {
         return super.getItemInventory();
     }
 }

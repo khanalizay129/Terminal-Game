@@ -33,7 +33,6 @@ public class AttackBehaviour implements Behaviour {
                 return new AttackAction(target, exit.getName());
             }
         }
-
         return null;
     }
 }

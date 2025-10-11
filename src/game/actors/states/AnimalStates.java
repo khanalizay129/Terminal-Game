@@ -6,23 +6,34 @@ import edu.monash.fit2099.engine.positions.GameMap;
 import game.capabilities.StatefulAnimal;
 
 /**
- * Interface for Dragon states (Fire, Wind, Ice).
+ * Represents a state in an animal that can change states
+ * Each state implements effects and has predetermined conditions
+ * for the next state.
  */
 public interface AnimalStates {
 
     /**
-     * Execute the state-specific effect.
+     * Executes the effect for current state.
      *
+     * @param animals   stateful animal in current state
+     * @param gameMap  current game map
+     * @param display  display object for output
      */
     void executeEffect(StatefulAnimal animals, GameMap gameMap, Display display);
 
     /**
-     * @return the next predetermined state
+     * Returns the next predetermined state for this animal.
+     * The next state depends on the predetermined condition.
+     *
+     * @param actor actor state that is changing
+     * @return next AnimalStates new state
      */
     AnimalStates getNextState(Actor actor);
 
     /**
-     * @return name of this state
+     * Returns name of current state.
+     *
+     * @return string representing the name of the current state
      */
     String getName();
 }

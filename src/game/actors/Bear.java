@@ -19,7 +19,7 @@ public class Bear extends Animals {
      * Bear starts with 200 hit points, have claw weapon and can attack and wander around
      */
     public Bear() {
-        super("Bear", 'B', 200, .5f);
+        super("Bear", 'B', 200, 50,.5f);
         this.setIntrinsicWeapon(new Claw());
         this.enableAbility(Abilities.CAN_ATTACK);
         setTamed(false);
@@ -31,7 +31,7 @@ public class Bear extends Animals {
      * Tames this bear to the specific actor tamer
      * Clear all current behaviours and adds Follow and protect player behaviour.
      *
-     * @param actor player who tamed this bear
+     * @param actor actor who tamed this bear
      */
     @Override
     public void tameBy(Actor actor) {
