@@ -12,6 +12,9 @@ import game.grounds.*;
 import game.grounds.*;
 import game.actors.*;
 import game.items.*;
+import game.weapons.Axe;
+import game.weapons.Bow;
+import game.weapons.Torch;
 
 import java.util.Arrays;
 import java.util.List;
@@ -84,6 +87,10 @@ public class Earth extends World {
         gameMap.at(10,5).setGround(new Tundra(List.of(Bear.class)));
         gameMap.at(10,9).setGround(new Caves(List.of(Bear.class, Wolf.class, Deer.class)));
         gameMap.at(7,5).setGround(new Meadows(List.of(Deer.class)));
+
+        planesMap.at(2,5).setGround(new Tundra(List.of(Wolf.class)));
+        planesMap.at(2,8).setGround(new Caves(List.of(Bear.class,Wolf.class)));
+        planesMap.at(4,3).setGround(new Meadows(List.of(Deer.class,Bear.class)));
 
         gameMap.at(1,0).addItem(new Axe(15, "swings axe at", 75, "Axe", 'p'));
         gameMap.at(1,2).addItem(new Torch(10, "swings torch at", 99, "Torch", 'y')); //was 50
