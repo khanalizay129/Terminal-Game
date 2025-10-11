@@ -87,6 +87,17 @@ public class YewBerry extends Item implements Consumable, CanTame, Coatable {
                 tameable.unconscious(map);
     }
 
+    /**
+     * Applies a yew berry coating to an item.
+     * <p>
+     * If the item has the CAN_COAT ability, the method removes any existing frostbite effect,
+     * enables the poison effect on the item, and removes the YewBerry from the actor's inventory.
+     * </p>
+     *
+     * @param actor the actor performing the coating
+     * @param item  the item to be coated
+     * @return a description of the result, or a message if the item cannot be coated
+     */
     public String coatBy(Actor actor, Item item) {
         if (item.hasAbility(Abilities.CAN_COAT)) {
             if (item.hasAbility(WeaponEffect.CAN_FROSTBITE)) {

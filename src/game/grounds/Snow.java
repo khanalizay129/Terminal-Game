@@ -13,7 +13,7 @@ import game.capabilities.Coatable;
 
 /**
  * A class representing snow on the ground.
- * @author Adrian Kristanto
+ * Allows actors to coat items with snow if they have the ability to coat.
  */
 public class Snow extends Ground implements Coatable {
 
@@ -24,7 +24,13 @@ public class Snow extends Ground implements Coatable {
         super('.', "Snow");
     }
 
-
+    /**
+     * Applies snow coating to an item.
+     *
+     * @param actor the actor performing the coating
+     * @param item the item to be coated
+     * @return a message describing the result of the coating
+     */
     public String coatBy(Actor actor, Item item) {
         if (item.hasAbility(Abilities.CAN_COAT)) {
             if (item.hasAbility(WeaponEffect.CAN_POISON)) {
@@ -38,6 +44,15 @@ public class Snow extends Ground implements Coatable {
 
     }
 
+    /**
+     * Returns a list of actions allowed on this ground for the actor.
+     * Only allows coating items if the actor is standing on the snow ground.
+     *
+     * @param owner the actor on this ground
+     * @param location the location of the actor
+     * @param direction the direction from the actor to this ground
+     * @return list of allowable actions
+     */
     public ActionList allowableActions(Actor owner, Location location, String direction) {
         ActionList actions = new ActionList();
 

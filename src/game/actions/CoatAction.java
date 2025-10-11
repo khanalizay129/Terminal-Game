@@ -6,23 +6,39 @@ import edu.monash.fit2099.engine.items.Item;
 import edu.monash.fit2099.engine.positions.GameMap;
 import game.capabilities.Coatable;
 
+/**
+ * Action that allows an actor to coat a weapon or item with a Coatable substance.
+ */
+
 public class CoatAction extends Action {
 
+    /**
+     * The item to be coated.
+     */
     private Item item;
 
+    /**
+     * The coating substance.
+     */
     private Coatable coating;
 
+    /**
+     * Constructor for CoatAction.
+     *
+     * @param item the item to coat
+     * @param coating the coating to apply
+     */
     public CoatAction(Item item, Coatable coating) {
         this.item = item;
         this.coating = coating;
     }
 
     /**
-     * Perform the Action.
+     * Applies the coating to the item.
      *
-     * @param actor The actor performing the action.
-     * @param map   The map the actor is on.
-     * @return a description of what happened (the result of the action being performed) that can be displayed to the user.
+     * @param actor the actor performing the action
+     * @param map the game map
+     * @return a description of the action result
      */
     @Override
     public String execute(Actor actor, GameMap map) {
@@ -30,10 +46,10 @@ public class CoatAction extends Action {
     }
 
     /**
-     * Describe what action will be performed if this Action is chosen in the menu.
+     * Describes the action in the menu.
      *
-     * @param actor The actor performing the action.
-     * @return the action description to be displayed on the menu
+     * @param actor the actor performing the action
+     * @return the menu description
      */
     @Override
     public String menuDescription(Actor actor) {
