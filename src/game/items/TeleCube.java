@@ -81,8 +81,13 @@ public class TeleCube extends Item implements Teleport {
             return destination;
         }
 
-        int x = random.nextInt(map.getXRange().max());
-        int y = random.nextInt(map.getYRange().max());
-        return map.at(x, y);
+        Location randomLocation;
+        do {
+            int x = random.nextInt(map.getXRange().max());
+            int y = random.nextInt(map.getYRange().max());
+            randomLocation = map.at(x, y);
+        } while (randomLocation.containsAnActor()); // repeat until an available location is found
+
+        return randomLocation;
     }
 }

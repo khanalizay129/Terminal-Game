@@ -9,7 +9,6 @@ import game.actors.Deer;
 import game.actors.Player;
 import game.actors.Wolf;
 import game.grounds.*;
-import game.grounds.*;
 import game.actors.*;
 import game.items.*;
 import game.weapons.Axe;
@@ -51,8 +50,8 @@ public class Earth extends World {
 
 
         List<String> map = Arrays.asList(
-                ".......T................................",
-                "........................................",
+                "..#....T................................",
+                "....O...................................",
                 "..Y...A.................................",
                 "........................................",
                 "........................................",

@@ -16,7 +16,7 @@ public interface Teleport {
      *
      * @return an ArrayList of destination {@link Location}s
      */
-    public ArrayList<Location> getDestinations();
+    ArrayList<Location> getDestinations();
 
     /**
      * Defines the side effect of teleportation

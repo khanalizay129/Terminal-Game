@@ -12,7 +12,6 @@ import java.util.Random;
 
 /**
  * A teleportation ground that allows actors to teleport between teleportation locations.
- *
  * Upon teleportation, a random nearby tile from the origin is set on fire.
  */
 public class TeleportationCircle extends Ground implements Teleport {
@@ -41,7 +40,6 @@ public class TeleportationCircle extends Ground implements Teleport {
      *
      * @return a copy of the destination locations
      */
-    @Override
     public ArrayList<Location> getDestinations() {
         return new ArrayList<>(locations);
     }
