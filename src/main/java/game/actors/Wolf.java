@@ -13,7 +13,7 @@ import game.weapons.Fangs;
  * A Wolf is a tameable animal that can attack and wander around and can be tamed
  * Once tamed, it will protect and follow the player.
  */
-public class Wolf extends Animals {
+public class Wolf extends Animal {
 
     /**
      * Constructs a Wolf with starting behaviours and statistics

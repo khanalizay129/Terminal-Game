@@ -15,7 +15,7 @@ import game.capabilities.StatefulAnimal;
  * multiple states.
  * Handles logic for playturn for all subclasses that extends Creatures class
  */
-public abstract class Creatures extends Animals implements StatefulAnimal {
+public abstract class Creatures extends Animal implements StatefulAnimal {
     private Actor tamer;
     protected AnimalStates currentState;
 
