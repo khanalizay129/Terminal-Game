@@ -12,9 +12,7 @@ public class GroundPrompt extends MonologuePrompt{
 
     @Override
     public String promptMood() {
-        return "Comfort, finally found peace after wandering in endless snow, you think you" +
-                " found hope to finally end your endless nightmare of aimless wandering in" +
-                " a game where there is no end, celebrate, elated, rejoice, but speak in" +
-                "middle english like shakespeare and medival times with thou, thee etc";
+        return "Comfort, celebrate, rejoice, but speak in" +
+                "middle english like shakespeare and medival with thou, thee etc";
     }
 }
