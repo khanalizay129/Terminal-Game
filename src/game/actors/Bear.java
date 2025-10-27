@@ -13,7 +13,7 @@ import game.weapons.Claw;
  * A Bear is a tameable animal that can attack and wander around and can be tamed.
  * Once tamed, it will follow and protect the player.
  */
-public class Bear extends Animals {
+public class Bear extends Animal {
     /**
      * Constructs a Bear with starting behaviours and statistics
      * Bear starts with 200 hit points, have claw weapon and can attack and wander around

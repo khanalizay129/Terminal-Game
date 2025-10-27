@@ -84,12 +84,12 @@ public class Earth extends World {
         //gameMap.at(3,3).addActor(new Wolf());
         //gameMap.at(3, 1).addActor(new Bear());
         gameMap.at(10,5).setGround(new Tundra(List.of(Bear.class)));
-        gameMap.at(10,9).setGround(new Caves(List.of(Bear.class, Wolf.class, Deer.class)));
-        gameMap.at(7,5).setGround(new Meadows(List.of(Deer.class)));
+        gameMap.at(10,9).setGround(new Cave(List.of(Bear.class, Wolf.class, Deer.class)));
+        gameMap.at(7,5).setGround(new Meadow(List.of(Deer.class)));
 
         planesMap.at(2,4).setGround(new Tundra(List.of(Wolf.class)));
-        planesMap.at(2,3).setGround(new Caves(List.of(Bear.class,Wolf.class)));
-        planesMap.at(4,2).setGround(new Meadows(List.of(Deer.class,Bear.class)));
+        planesMap.at(2,3).setGround(new Cave(List.of(Bear.class,Wolf.class)));
+        planesMap.at(4,2).setGround(new Meadow(List.of(Deer.class,Bear.class)));
 
         gameMap.at(1,0).addItem(new Axe(15, "swings axe at", 75, "Axe", 'p'));
         gameMap.at(1,2).addItem(new Torch(10, "swings torch at", 50, "Torch", 'y'));

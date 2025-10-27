@@ -13,7 +13,7 @@ public abstract class Chest extends Ground {
      * Constructor.
      *
      * @param displayChar character to display for this type of terrain
-     * @param name
+     * @param name of ground type
      */
     public Chest(char displayChar, String name) {
         super(displayChar, name);

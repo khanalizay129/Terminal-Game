@@ -20,7 +20,7 @@ import java.util.List;
  * Once tamed, it will follow the player and
  * fetch fruit items from the surrounding ground.
  */
-public class Deer extends Animals implements Collectible {
+public class Deer extends Animal implements Collectible {
 
     private int counter = 0;
 
