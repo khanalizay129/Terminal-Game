@@ -2,7 +2,7 @@
 ```                                    
 https://docs.google.com/spreadsheets/d/1QeIrs60r04ocL7hMCL5p5wt8gAlJTs3yMtIXbMakmVE/edit?usp=sharing
          
-REQ 5 documentation
+REQ 5 documentation for API key
 --------------------------------------------------------------------------------
 1. Go to https://aistudio.google.com/api-keys (may have to sign in to google)
 
