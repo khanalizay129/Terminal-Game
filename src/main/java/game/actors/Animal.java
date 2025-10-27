@@ -37,8 +37,7 @@ public abstract class Animal extends Actor implements Tameable, Flammable, Freez
     /**
      * Constructor for all animals.
      *
-     * @param na5
-     * me name of the animal
+     * @param name name of the animal
      * @param displayChar character display of animal
      * @param hitPoints starting health points
      */
