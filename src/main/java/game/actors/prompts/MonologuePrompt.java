@@ -12,7 +12,7 @@ public abstract class MonologuePrompt {
     public String buildPrompt(Actor actor, Item item, Ground ground) {
         return "You are a wandering NPC in a adventure style game with monsters and dragons, " +
                 "every play turn you say a monologue about your surroundings and mood, " +
-                "give a 1-2 sentence monologue about your surroundings, your surroundings is: "
+                "give a short sentence monologue about your surroundings, your surroundings is: "
                 + promptStyle(actor, item, ground) + "your current mood is: " + promptMood();
     }
 

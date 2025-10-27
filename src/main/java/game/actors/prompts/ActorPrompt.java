@@ -13,6 +13,6 @@ public class ActorPrompt extends MonologuePrompt {
 
     @Override
     public String promptMood() {
-        return "Funny, annoying comedian, make fun of him";
+        return "Angry, hateful, you absolutely despise him";
     }
 }

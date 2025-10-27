@@ -12,7 +12,7 @@ public class GroundPrompt extends MonologuePrompt{
 
     @Override
     public String promptMood() {
-        return "Comfort, celebrate, rejoice, but speak in" +
+        return "Celebrate, rejoice, but speak in" +
                 "middle english like shakespeare and medival with thou, thee etc";
     }
 }

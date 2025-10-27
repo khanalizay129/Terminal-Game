@@ -18,6 +18,6 @@ public class MonologueAction extends Action {
 
     @Override
     public String menuDescription(Actor actor) {
-        return actor + " monologues: " + monologue;
+        return actor + " says: " + monologue;
     }
 }

@@ -12,7 +12,7 @@ public class ItemPrompt extends MonologuePrompt {
 
     @Override
     public String promptMood() {
-        return "Curious, greedy, protective, treasure, " +
+        return "Greedy, protective, treasure, " +
                 "like gollum in hobbit with the ring calling it my precious";
     }
 }
