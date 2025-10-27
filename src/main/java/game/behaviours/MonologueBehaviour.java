@@ -13,8 +13,18 @@ import game.actors.prompts.ActorPrompt;
 import game.actors.prompts.BasePrompt;
 import game.actors.prompts.GroundPrompt;
 import game.actors.prompts.ItemPrompt;
+import game.actors.prompts.GeminiApi;
+
+import java.util.Random;
 
 public class MonologueBehaviour implements Behaviour {
+    GeminiApi geminiApi = new GeminiApi();
+    private final int HUNDRED_PERCENT = 100;
+    private final int SNOW_PROMPT_CHANCE = 25;
+    private final int FIRST_ITEM = 0;
+    private final int ACTOR_PROMPT_CHANCE = 30;
+    private final int ITEM_PROMPT_CHANCE = 35;
+    private final int GROUND_PROMPT_CHANCE = 40;
 
     private boolean isSpecialGround(Location location) {
         String groundName = location.getGround().getClass().getSimpleName();
@@ -23,27 +33,40 @@ public class MonologueBehaviour implements Behaviour {
 
     @Override
     public Action generateAction(Actor actor, GameMap map) {
+        Random rand = new Random();
         Location here = map.locationOf(actor);
         Item item = null;
         Ground ground = null;
+        String prompt = null;
 
         for (Exit exit : here.getExits()) {
             Location destination = exit.getDestination();
 
-            if (destination.containsAnActor()) {
+            if (destination.containsAnActor() &&
+                    rand.nextInt(HUNDRED_PERCENT) < ACTOR_PROMPT_CHANCE) {
                 Actor otherActor = destination.getActor();
-                String prompt = new ActorPrompt().buildPrompt(otherActor, item, ground);
-            } else if (!destination.getItems().isEmpty()) {
-                item = destination.getItems().get(0);
-                String prompt = new ItemPrompt().buildPrompt(actor, item, ground);
-            } else if (isSpecialGround(here)) {
-                String prompt = new GroundPrompt().buildPrompt(actor, item, ground);
-            }
-            else {
-                String prompt = new BasePrompt().promptStyle(actor, item, ground);
+                prompt = new ActorPrompt().buildPrompt(otherActor, item, ground);
+                break;
+            } else if (!destination.getItems().isEmpty() &&
+                    rand.nextInt(HUNDRED_PERCENT) < ITEM_PROMPT_CHANCE) {
+                item = destination.getItems().get(FIRST_ITEM);
+                prompt = new ItemPrompt().buildPrompt(actor, item, ground);
+                break;
+            } else if (isSpecialGround(here) &&
+                    rand.nextInt(HUNDRED_PERCENT) < GROUND_PROMPT_CHANCE) {
+                prompt = new GroundPrompt().buildPrompt(actor, item, ground);
+                break;
             }
         }
-        String monologue = GeminiApi.getMonologue(prompt);
+        if (prompt == null) {
+            if (rand.nextInt(HUNDRED_PERCENT) < SNOW_PROMPT_CHANCE) {
+                prompt = new BasePrompt().buildPrompt(actor, item, ground);
+            } else {
+                return null;
+            }
+        }
+        String monologue = geminiApi.getMonologue(prompt);
         return new MonologueAction(monologue);
     }
 }
+
