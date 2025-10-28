@@ -47,6 +47,7 @@ public class Tundra extends Spawner{
                     newAnimal.heal(10);
                     newAnimal.enableAbility(Abilities.COLD_RESISTANT);
                     loc.addActor(newAnimal);
+                    applySpawnEffect(type, location);
                 }
             } catch (Exception e) {
 
