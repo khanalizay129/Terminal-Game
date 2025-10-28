@@ -9,7 +9,7 @@ import game.actors.Animal;
 public interface SpawnEffect {
     /**
      * Defines logic for different animals spawning
-     * @param location of spawned animal
+     * @param location of spawner that animal spawned from
      */
     void spawnEffect(Location location);
 }
