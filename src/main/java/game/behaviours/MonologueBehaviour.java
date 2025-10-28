@@ -26,8 +26,8 @@ public class MonologueBehaviour implements Behaviour {
     private final int ITEM_PROMPT_CHANCE = 35;
     private final int GROUND_PROMPT_CHANCE = 40;
 
-    public MonologueBehaviour(GeminiApi geminiApi) {
-        this.geminiApi = geminiApi;
+    public MonologueBehaviour() {
+        geminiApi = new GeminiApi();
     }
 
     private boolean isSpecialGround(Location location) {
