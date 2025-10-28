@@ -10,13 +10,33 @@ import edu.monash.fit2099.engine.actions.ActionList;
 
 import java.util.TreeMap;
 
+/**
+ * Abstract class for all NPCs.
+ * Handles behaviour execution for all its subclasses
+ */
 public abstract class Npcs extends Actor {
     private final TreeMap<Integer, Behaviour> behaviours = new TreeMap<>();
 
+    /**
+     * Constructs NPC actor.
+     *
+     * @param name name of the NPC
+     * @param displayChar character to display for this NPC
+     * @param hitPoints starting hit points
+     */
     public Npcs(String name, char displayChar, int hitPoints) {
         super(name, displayChar, hitPoints);
     }
 
+    /**
+     * Executes NPCs behaviours each turn.
+     *
+     * @param actions list of possible actions
+     * @param lastAction previous action performed
+     * @param map current game map Npc is in
+     * @param display display system
+     * @return action this Npc chooses to perform
+     */
     @Override
     public Action playTurn(ActionList actions, Action lastAction, GameMap map, Display display) {
         for (Behaviour behaviour : behaviours.values()) {

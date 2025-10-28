@@ -3,7 +3,17 @@ package game.actors.prompts;
 import com.google.genai.Client;
 import com.google.genai.types.GenerateContentResponse;
 
+/**
+ * Handles communication with the Gemini API eg. generate NPC monologues.
+ */
 public class GeminiApi {
+
+    /**
+     * Requests a output from Gemini API from a prompt string.
+     *
+     * @param prompt prompt string describing the context for the monologue.
+     * @return generated monologue text or error message if something went wrong.
+     */
     public String getMonologue(String prompt) {
         String apiKey = System.getenv("GOOGLE_API_KEY");
         if (apiKey == null || apiKey.isEmpty()) {

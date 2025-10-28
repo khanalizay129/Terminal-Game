@@ -17,6 +17,13 @@ import game.actors.prompts.GeminiApi;
 
 import java.util.Random;
 
+/**
+ * Behaviour for generating monologue actions using an API.
+ * Decides if NPC monologues about a nearby actor, item, ground, or nothing,
+ * and generates String outputs using the Gemini API.
+ * Each entity has its own set of predetermined conditions of whether it will
+ * decide to monolgue about it.
+ */
 public class MonologueBehaviour implements Behaviour {
     private GeminiApi geminiApi;
     private final int HUNDRED_PERCENT = 100;
@@ -26,15 +33,41 @@ public class MonologueBehaviour implements Behaviour {
     private final int ITEM_PROMPT_CHANCE = 35;
     private final int GROUND_PROMPT_CHANCE = 40;
 
-    public MonologueBehaviour() {
-        geminiApi = new GeminiApi();
+    /**
+     * Constructs a MonologueBehaviour using GeminiApi client in parameter
+     *
+     * @param geminiApi GeminiApi instance to use
+     */
+    public MonologueBehaviour(GeminiApi geminiApi) {
+        this.geminiApi = geminiApi;
     }
 
+    /**
+     * Default constructor using geminiApi variable in class
+     */
+    public MonologueBehaviour() {
+        this.geminiApi = new GeminiApi();
+    }
+
+    /**
+     * Checks if the current ground is not snow.
+     *
+     * @param location location to check
+     * @return true if the ground is not Snow else false
+     */
     private boolean isSpecialGround(Location location) {
         String groundName = location.getGround().getClass().getSimpleName();
         return !groundName.equals("Snow");
     }
 
+    /**
+     * Generates a monologue action for an NPC, choosing actor, item, ground, or nothing
+     * based on predetermined condiitons and if its in the surroundings
+     *
+     * @param actor NPC actor
+     * @param map   game map
+     * @return MonologueAction if monologue is generated, else null and wander around
+     */
     @Override
     public Action generateAction(Actor actor, GameMap map) {
         Random rand = new Random();
