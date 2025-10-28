@@ -18,13 +18,17 @@ import game.actors.prompts.GeminiApi;
 import java.util.Random;
 
 public class MonologueBehaviour implements Behaviour {
-    GeminiApi geminiApi = new GeminiApi();
+    private GeminiApi geminiApi;
     private final int HUNDRED_PERCENT = 100;
     private final int SNOW_PROMPT_CHANCE = 25;
     private final int FIRST_ITEM = 0;
     private final int ACTOR_PROMPT_CHANCE = 30;
     private final int ITEM_PROMPT_CHANCE = 35;
     private final int GROUND_PROMPT_CHANCE = 40;
+
+    public MonologueBehaviour(GeminiApi geminiApi) {
+        this.geminiApi = geminiApi;
+    }
 
     private boolean isSpecialGround(Location location) {
         String groundName = location.getGround().getClass().getSimpleName();
