@@ -14,7 +14,7 @@ import java.util.Random;
 public class DeerSpawnEffect implements SpawnEffect{
     /**
      * Defines Deer's logic for spawning effects
-     * @param location of spawned animal
+     * @param location of spawner that animal spawned from
      */
     @Override
     public void spawnEffect(Location location) {
