@@ -48,6 +48,7 @@ public class Meadow extends Spawner{
                 if (newAnimal != null) {
                     newAnimal.enableAbility(Abilities.ANIMAL_CAN_EAT);
                     loc.addActor(newAnimal);
+                    applySpawnEffect(type, location);
 
                 }
             } catch (Exception e) {

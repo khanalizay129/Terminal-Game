@@ -52,6 +52,7 @@ public class Swamp extends Spawner{
             if (newAnimal != null) {
                 loc.addActor(newAnimal);
                 newAnimal.addStatus(new PoisonStatus(newAnimal,POISON_DURATION,POISON_DAMAGE));
+                applySpawnEffect(type, location);
 
             }
         } catch (Exception e) {
