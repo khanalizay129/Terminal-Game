@@ -2,8 +2,10 @@
 ```                                    
 https://docs.google.com/spreadsheets/d/1QeIrs60r04ocL7hMCL5p5wt8gAlJTs3yMtIXbMakmVE/edit?usp=sharing
          
-REQ 5 documentation for API key
+REQ 5 documentation for API key and testing
 --------------------------------------------------------------------------------
+TO GET APIKEY
+
 1. Go to https://aistudio.google.com/api-keys (may have to sign in to google)
 
 2. In the top right section, there is a button called "Create API key", click it
@@ -43,6 +45,11 @@ REQ 5 documentation for API key
 14. Click "Ok" to close mini window, then "Apply" then "Ok" to close big window
 
 15. Now click on run and the code should run perfectly fine.
+
+TO TEST CODE
+1. Download test folder (already part of the project folder)
+2. Open MonologueBehaviourTest file
+3. Press Run and it the test will start running and testing.
 
 Thank you for your time and patience.
 --------------------------------------------------------------------------------
