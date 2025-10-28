@@ -10,7 +10,6 @@ public interface SpawnEffect {
     /**
      * Defines logic for different animals spawning
      * @param location of spawned animal
-     * @param newAnimal animal whose getting affected
      */
-    void spawnEffect(Location location, Animal newAnimal);
+    void spawnEffect(Location location);
 }
