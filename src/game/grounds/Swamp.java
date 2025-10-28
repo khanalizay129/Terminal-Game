@@ -24,6 +24,10 @@ public class Swamp extends Spawner{
         super('~', "Swamp", spawnable);
     }
 
+    /**
+     * Swamp defines its own spawn conditions and animal spawning
+     * @param location of spawner
+     */
     @Override
     protected void maybeSpawnAnimal(Location location) {
         Random random = new Random();
