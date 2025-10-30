@@ -16,14 +16,15 @@ public abstract class Chest extends Ground {
      * @param name of ground type
      */
     public Chest(char displayChar, String name) {
-        super(displayChar, name);
+        super('%', "Chest");
     }
 
     /**
      * Implemented by subclasses of chest, decides on what action to carry out
+     * @param actor player
      * @param location location of chest
      */
-    protected abstract void chestEffect(Location location);
+    protected abstract void chestEffect(Actor actor, Location location);
 
     /**
      *
