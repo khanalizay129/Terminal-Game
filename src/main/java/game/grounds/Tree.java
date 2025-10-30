@@ -2,6 +2,10 @@ package game.grounds;
 
 import edu.monash.fit2099.engine.positions.Ground;
 import edu.monash.fit2099.engine.positions.Location;
+import game.behaviours.TreeBehaviourRegistry;
+
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  * Abstract base class for all trees in the game.
@@ -19,6 +23,10 @@ public abstract class Tree extends Ground {
      */
     protected final int RADIUS = 1;
 
+    protected List<TreeBehaviour> behaviours = new ArrayList<>();
+
+    protected String mapName;
+
     /**
      * Constructor for a Tree object
      *
@@ -29,23 +37,33 @@ public abstract class Tree extends Ground {
         super(displayChar, name);
     }
 
-    /**
-     * Called every turn to try to drop fruit
-     * Each subclass defines its own logic for what fruit to drop and when.
-     *
-     * @param location location of the tree
-     */
-    protected abstract void maybeDropFruit(Location location);
+
+//    protected void addBehaviour(TreeBehaviour behaviour){
+//        behaviours.add(behaviour);
+//    }
 
     /**
      * Called every turn and increments the turn counter and try to drop fruit.
      *
      * @param location location of the tree on the map
      */
+
+//    protected abstract String maybeGrow(Location location);
+
+
     @Override
     public void tick(Location location) {
         turnCounter++;
-        maybeDropFruit(location);
+
+        if (mapName == null) {
+            mapName = location.map().toString();
+            behaviours = TreeBehaviourRegistry.getBehaviour(mapName, this.getClass());
+        }
+
+        for (TreeBehaviour behaviour: behaviours) {
+            behaviour.tick(this,location);
+        }
+
     }
 
 }
