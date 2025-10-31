@@ -25,13 +25,19 @@ public class HazelnutTree extends Tree {
      *
      * @param location current location of the tree.
      */
-    @Override
-    protected void maybeDropFruit(Location location) {
-        Random rand = new Random();
-        if (turnCounter % DROP_RATE == 0) {
-            List<Location> surroundings = location.getNearbyLocations(RADIUS);
-            Location randomLoc = surroundings.get(rand.nextInt(surroundings.size()));
-            randomLoc.addItem(new Hazelnut());
-        }
-    }
+
+//    protected void maybeDropFruit(Location location) {
+//        Random rand = new Random();
+//        if (turnCounter % DROP_RATE == 0) {
+//            List<Location> surroundings = location.getNearbyLocations(RADIUS);
+//            Location randomLoc = surroundings.get(rand.nextInt(surroundings.size()));
+//            randomLoc.addItem(new Hazelnut());
+//        }
+//    }
+//
+//    protected String maybeGrow(Location location) {
+//        return "";
+//    }
+
+
 }
