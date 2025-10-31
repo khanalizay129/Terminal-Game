@@ -25,8 +25,8 @@ public class TeleportChest extends Chest  {
         Location randomLocation;
         do {
             Random random = new Random();
-            int x_co = random.nextInt(0, 24);
-            int y_co = random.nextInt(0, 7);
+            int x_co = random.nextInt(0, map.getXRange().max());
+            int y_co = random.nextInt(0, map.getYRange().max());
             randomLocation = map.at(x_co, y_co);
         } while (randomLocation.containsAnActor());
         currentlocation.setGround(new Dirt());

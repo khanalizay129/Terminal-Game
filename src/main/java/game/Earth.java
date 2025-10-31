@@ -51,6 +51,7 @@ public class Earth extends World {
         groundCreator.registerGround(',', WildAppleSprout::new);
         groundCreator.registerGround('t', WildAppleSapling::new);
         groundCreator.registerGround('b', YewBerrySapling::new);
+        groundCreator.registerGround('%', TeleportChest::new);
 
         List<String> map = Arrays.asList(
                 "..#....T................................",
@@ -71,7 +72,7 @@ public class Earth extends World {
 
         List<String> planes = Arrays.asList(
                 "....O.......,..",
-                "...b...........",
+                "...b.......%...",
                 ".........#.....",
                 "....b.......,..",
                 ".b............."
