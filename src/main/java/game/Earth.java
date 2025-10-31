@@ -8,6 +8,7 @@ import game.actors.Bear;
 import game.actors.Deer;
 import game.actors.Player;
 import game.actors.Wolf;
+import game.behaviours.TreeBehaviourRegistry;
 import game.grounds.*;
 import game.actors.*;
 import game.items.*;
@@ -47,18 +48,20 @@ public class Earth extends World {
         groundCreator.registerGround('Y', YewBerryTree::new);
         groundCreator.registerGround('#', Teledoor::new);
         groundCreator.registerGround('O', TeleportationCircle::new);
-
+        groundCreator.registerGround(',', WildAppleSprout::new);
+        groundCreator.registerGround('t', WildAppleSapling::new);
+        groundCreator.registerGround('b', YewBerrySapling::new);
 
         List<String> map = Arrays.asList(
                 "..#....T................................",
                 "....O...................................",
-                "..Y...A.................................",
+                "..Y...A.............t............b......",
                 "........................................",
+                "..............................,.........",
+                "....b..........,........................",
+                "..........................b.............",
                 "........................................",
-                "........................................",
-                "........................................",
-                "........................................",
-                "........................................",
+                "................b.......................",
                 "........................................"
         );
 
@@ -67,16 +70,60 @@ public class Earth extends World {
 
 
         List<String> planes = Arrays.asList(
-                "....O..........",
-                "...............",
+                "....O.......,..",
+                "...b...........",
                 ".........#.....",
-                "...............",
-                "..............."
+                "....b.......,..",
+                ".b............."
         );
         GameMap planesMap = new GameMap("Planes", groundCreator, planes);
         this.addGameMap(planesMap);
 
+        /**
+         * Tree Behaviour Registration per GameMap
+         */
 
+        /**
+         * Planes
+         */
+        TreeBehaviourRegistry.register("Planes", YewBerrySapling.class,
+                                        new DropFruitTreeBehaviour(2, true, YewBerry::new),
+                                        new GrowthTreeBehaviour(3, 50, YewBerryTree::new));
+
+        TreeBehaviourRegistry.register("Planes", YewBerryTree.class,
+                                        new DropFruitTreeBehaviour(5, true, YewBerry::new));
+
+        TreeBehaviourRegistry.register("Planes", WildAppleSprout.class,
+                                        new DropFruitTreeBehaviour(1, true, Apple::new),
+                                        new GrowthTreeBehaviour(3, 100, WildAppleTree::new));
+
+        TreeBehaviourRegistry.register("Planes", WildAppleTree.class,
+                                        new DropFruitTreeBehaviour(3, true, Apple::new));
+
+        TreeBehaviourRegistry.register("Planes", HazelnutTree.class,
+                                        new DropFruitTreeBehaviour(10, true, Hazelnut::new));
+
+        /**
+         * Forest
+         */
+        TreeBehaviourRegistry.register("Forest", WildAppleSprout.class,
+                                        new GrowthTreeBehaviour(3, 100, WildAppleSapling::new));
+
+        TreeBehaviourRegistry.register("Forest", WildAppleSapling.class,
+                                        new DropFruitTreeBehaviour(2, true, Apple::new),
+                                        new GrowthTreeBehaviour(5, 100, WildAppleTree::new));
+
+        TreeBehaviourRegistry.register("Forest", WildAppleTree.class,
+                                        new DropFruitTreeBehaviour(3, true, Apple::new));
+
+        TreeBehaviourRegistry.register("Forest", YewBerrySapling.class,
+                                        new GrowthTreeBehaviour(3, 50, YewBerryTree::new));
+
+        TreeBehaviourRegistry.register("Forest", YewBerryTree.class,
+                                        new DropFruitTreeBehaviour(5, true, YewBerry::new));
+
+        TreeBehaviourRegistry.register("Forest", HazelnutTree.class,
+                                        new DropFruitTreeBehaviour(10, true, Hazelnut::new));
 
         Player player = new Player("Explorer", 'ඞ', 100);
         this.addPlayer(player, gameMap.at(1, 1));
@@ -86,10 +133,12 @@ public class Earth extends World {
         gameMap.at(10,5).setGround(new Tundra(List.of(Bear.class)));
         gameMap.at(10,9).setGround(new Caves(List.of(Bear.class, Wolf.class, Deer.class)));
         gameMap.at(7,5).setGround(new Meadows(List.of(Deer.class)));
+        gameMap.at(2,3).setGround(new TeleportChest());
 
         planesMap.at(2,4).setGround(new Tundra(List.of(Wolf.class)));
         planesMap.at(2,3).setGround(new Caves(List.of(Bear.class,Wolf.class)));
         planesMap.at(4,2).setGround(new Meadows(List.of(Deer.class,Bear.class)));
+        planesMap.at(2,3).setGround(new TeleportChest());
 
         gameMap.at(1,0).addItem(new Axe(15, "swings axe at", 75, "Axe", 'p'));
         gameMap.at(1,2).addItem(new Torch(10, "swings torch at", 50, "Torch", 'y'));
