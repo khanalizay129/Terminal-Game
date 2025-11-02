@@ -1,9 +1,10 @@
-package game.grounds;
+package game.grounds;//package edu.monash.fit2099.game;
 
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.positions.Location;
 import edu.monash.fit2099.engine.positions.NumberRange;
 import game.actors.Player;
+import game.grounds.TeleportChest;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mockito;
