@@ -8,6 +8,7 @@ import game.actors.Bear;
 import game.actors.Deer;
 import game.actors.Player;
 import game.actors.Wolf;
+import game.grounds.DropFruitTreeBehaviour;
 import game.behaviours.TreeBehaviourRegistry;
 import game.grounds.*;
 import game.actors.*;
@@ -88,21 +89,21 @@ public class Earth extends World {
          * Planes
          */
         TreeBehaviourRegistry.register("Planes", YewBerrySapling.class,
-                                        new DropFruitTreeBehaviour(2, true, YewBerry::new),
+                                        new DropFruitTreeBehaviour(2, YewBerry::new),
                                         new GrowthTreeBehaviour(3, 50, YewBerryTree::new));
 
         TreeBehaviourRegistry.register("Planes", YewBerryTree.class,
-                                        new DropFruitTreeBehaviour(5, true, YewBerry::new));
+                                        new DropFruitTreeBehaviour(5, YewBerry::new));
 
         TreeBehaviourRegistry.register("Planes", WildAppleSprout.class,
-                                        new DropFruitTreeBehaviour(1, true, Apple::new),
+                                        new DropFruitTreeBehaviour(1, Apple::new),
                                         new GrowthTreeBehaviour(3, 100, WildAppleTree::new));
 
         TreeBehaviourRegistry.register("Planes", WildAppleTree.class,
-                                        new DropFruitTreeBehaviour(3, true, Apple::new));
+                                        new DropFruitTreeBehaviour(3, Apple::new));
 
         TreeBehaviourRegistry.register("Planes", HazelnutTree.class,
-                                        new DropFruitTreeBehaviour(10, true, Hazelnut::new));
+                                        new DropFruitTreeBehaviour(10, Hazelnut::new));
 
         /**
          * Forest
@@ -111,20 +112,20 @@ public class Earth extends World {
                                         new GrowthTreeBehaviour(3, 100, WildAppleSapling::new));
 
         TreeBehaviourRegistry.register("Forest", WildAppleSapling.class,
-                                        new DropFruitTreeBehaviour(2, true, Apple::new),
+                                        new DropFruitTreeBehaviour(2, Apple::new),
                                         new GrowthTreeBehaviour(5, 100, WildAppleTree::new));
 
         TreeBehaviourRegistry.register("Forest", WildAppleTree.class,
-                                        new DropFruitTreeBehaviour(3, true, Apple::new));
+                                        new DropFruitTreeBehaviour(3, null));
 
         TreeBehaviourRegistry.register("Forest", YewBerrySapling.class,
                                         new GrowthTreeBehaviour(3, 50, YewBerryTree::new));
 
         TreeBehaviourRegistry.register("Forest", YewBerryTree.class,
-                                        new DropFruitTreeBehaviour(5, true, YewBerry::new));
+                                        new DropFruitTreeBehaviour(5, YewBerry::new));
 
         TreeBehaviourRegistry.register("Forest", HazelnutTree.class,
-                                        new DropFruitTreeBehaviour(10, true, Hazelnut::new));
+                                        new DropFruitTreeBehaviour(10, Hazelnut::new));
 
         Player player = new Player("Explorer", 'ඞ', 100);
         this.addPlayer(player, gameMap.at(1, 1));

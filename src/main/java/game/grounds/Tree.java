@@ -2,6 +2,7 @@ package game.grounds;
 
 import edu.monash.fit2099.engine.positions.Ground;
 import edu.monash.fit2099.engine.positions.Location;
+import game.behaviours.TreeBehaviour;
 import game.behaviours.TreeBehaviourRegistry;
 
 import java.util.ArrayList;
@@ -36,20 +37,6 @@ public abstract class Tree extends Ground {
     public Tree(char displayChar, String name) {
         super(displayChar, name);
     }
-
-
-//    protected void addBehaviour(TreeBehaviour behaviour){
-//        behaviours.add(behaviour);
-//    }
-
-    /**
-     * Called every turn and increments the turn counter and try to drop fruit.
-     *
-     * @param location location of the tree on the map
-     */
-
-//    protected abstract String maybeGrow(Location location);
-
 
     @Override
     public void tick(Location location) {
