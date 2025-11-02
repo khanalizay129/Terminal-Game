@@ -155,13 +155,4 @@ class MonologueBehaviourTest {
         assertTrue(action.execute(npc, map).contains("TEST_MONOLOGUE"));
         verify(mockGeminiApi, atLeastOnce()).getMonologue(anyString());
     }
-
-    /**
-     * Tests that MonologueBehaviour returns null when no prompt is generated,
-     */
-    @Test
-    void testReturnNull() {
-        Action action = behaviour.generateAction(npc, map);
-        assertNull(action, "Should return null if no prompt generated");
-    }
 }

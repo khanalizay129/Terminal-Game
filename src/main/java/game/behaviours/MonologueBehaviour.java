@@ -97,7 +97,7 @@ public class MonologueBehaviour implements Behaviour {
         }
         if (prompt == null) {
             if (rand.nextInt(HUNDRED_PERCENT) < SNOW_PROMPT_CHANCE) {
-                prompt = new BasePrompt().buildPrompt(actor, item, ground);
+                prompt = new BasePrompt().buildPrompt(actor, item, here.getGround());
             } else {
                 return null;
             }
