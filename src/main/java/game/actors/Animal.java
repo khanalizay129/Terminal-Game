@@ -27,7 +27,7 @@ import java.util.TreeMap;
  * subclass that extends Animals class
  * Implements Flameable and Freezable as it can be burnt and frozen.
  */
-public abstract class Animals extends Actor implements Tameable, Flammable, Freezable {
+public abstract class Animal extends Actor implements Tameable, Flammable, Freezable {
 
     private boolean tamed;
     protected float tameRate;
@@ -41,7 +41,7 @@ public abstract class Animals extends Actor implements Tameable, Flammable, Free
      * @param displayChar character display of animal
      * @param hitPoints starting health points
      */
-    public Animals(String name, char displayChar, int hitPoints, int warmth, float tameRate) {
+    public Animal(String name, char displayChar, int hitPoints, int warmth, float tameRate) {
         super(name, displayChar, hitPoints);
         this.addNewStatistic(Statistic.WARMTH, new BaseActorAttribute(warmth));
         this.tameRate = tameRate;

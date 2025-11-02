@@ -156,5 +156,6 @@ public class Earth extends World {
         TeleCube.addLocation(planesMap.at(3, 4));
 
         gameMap.at(4, 7).addActor(new Dragon());
+        gameMap.at(2, 3).addActor(new MonologueNpc());
     }
 }

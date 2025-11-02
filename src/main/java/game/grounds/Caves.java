@@ -1,7 +1,7 @@
 package game.grounds;
 
 import edu.monash.fit2099.engine.positions.Location;
-import game.actors.Animals;
+import game.actors.Animal;
 
 import java.util.List;
 
@@ -15,7 +15,7 @@ public class Caves extends Spawner{
      *
      * @param spawnable instance of subclass of Animals
      */
-    public Caves(List<Class<? extends Animals>> spawnable) {
+    public Caves(List<Class<? extends Animal>> spawnable) {
         super('C', "Caves", spawnable);
     }
 
@@ -35,10 +35,10 @@ public class Caves extends Spawner{
 
         Location loc = surroundings.get(random.nextInt(surroundings.size()));
 
-        Class<? extends Animals> type = spawnable.get(random.nextInt(spawnable.size()));
+        Class<? extends Animal> type = spawnable.get(random.nextInt(spawnable.size()));
 
             try {
-                Animals newAnimal = createNewAnimal(type);
+                Animal newAnimal = createNewAnimal(type);
                 if (newAnimal != null) {
                     loc.addActor(newAnimal);
                 }
