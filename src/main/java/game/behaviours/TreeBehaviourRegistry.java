@@ -1,8 +1,4 @@
 package game.behaviours;
-
-//import game.grounds.DefaultTreeBehaviour;
-import game.grounds.TreeBehaviour;
-
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
