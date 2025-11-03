@@ -17,9 +17,6 @@ import java.util.Random;
  * Physical weapon type/logic for torch weapon.
  */
 public class Torch extends PhysicalWeapon  {
-    static {
-        WeaponRegistry.register(Axe.class);
-    }
 
     private Flammable flammable;
 

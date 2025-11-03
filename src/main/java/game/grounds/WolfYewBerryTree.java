@@ -5,6 +5,9 @@ package game.grounds;
  * Only spawned alongside wolves.
  */
 public class WolfYewBerryTree extends YewBerryTree{
+    /**
+     * Constructor for wolf spawning yew berry tree
+     */
     public WolfYewBerryTree() {
         super();
     }
