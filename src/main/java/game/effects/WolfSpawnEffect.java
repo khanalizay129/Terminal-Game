@@ -2,6 +2,7 @@ package game.effects;
 
 import edu.monash.fit2099.engine.positions.Exit;
 import edu.monash.fit2099.engine.positions.Location;
+import game.grounds.WolfYewBerryTree;
 import game.grounds.YewBerryTree;
 
 import java.util.List;
@@ -24,7 +25,7 @@ public class WolfSpawnEffect implements SpawnEffect{
 
         Location exitLocation = exits.get(random.nextInt(exits.size())).getDestination();
         if (!exitLocation.containsAnActor()) {
-            exitLocation.setGround(new YewBerryTree());
+            exitLocation.setGround(new WolfYewBerryTree());
         }
     }
 }

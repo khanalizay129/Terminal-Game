@@ -29,13 +29,15 @@ public class DropFruitTreeBehaviour implements TreeBehaviour {
         Random random = new Random();
 
         if (actorPresence) {
-            if (location.getNearbyLocations(1).contains(Actor.class)) {
-                List<Location> surroundings = location.getNearbyLocations(tree.RADIUS);
-                if (!surroundings.isEmpty()) {
-                    Item fruitDropped = fruit.get();
-                    if (fruitDropped != null) {
-                        surroundings.get(random.nextInt(surroundings.size())).addItem(fruitDropped);
-                        return tree + " dropped " + fruitDropped;
+            for (Location nearby : location.getNearbyLocations(1)) {
+                if (nearby.containsAnActor()) {
+                    List<Location> surroundings = location.getNearbyLocations(tree.RADIUS);
+                    if (!surroundings.isEmpty()) {
+                        Item fruitDropped = fruit.get();
+                        if (fruitDropped != null) {
+                            surroundings.get(random.nextInt(surroundings.size())).addItem(fruitDropped);
+                            return tree + " dropped " + fruitDropped;
+                        }
                     }
                 }
             }

@@ -127,6 +127,11 @@ public class Earth extends World {
         TreeBehaviourRegistry.register("Forest", HazelnutTree.class,
                                         new DropFruitTreeBehaviour(10, Hazelnut::new));
 
+        TreeBehaviourRegistry.register("Forest", WolfYewBerryTree.class,
+                new DropFruitTreeBehaviour(5, YewBerry::new),
+                new DropFruitTreeBehaviour(true, YewBerry::new)
+        );
+
         Player player = new Player("Explorer", 'ඞ', 100);
         this.addPlayer(player, gameMap.at(1, 1));
         //gameMap.at(1,3).addActor(new Deer());
