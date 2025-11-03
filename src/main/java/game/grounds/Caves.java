@@ -2,29 +2,26 @@ package game.grounds;
 
 import edu.monash.fit2099.engine.positions.Location;
 import game.actors.Animal;
-import game.actors.attributes.Abilities;
 
 import java.util.List;
 import java.util.Random;
 
 /**
- * Spawner type Meadows
+ * Spawner type Caves
  */
-public class Meadow extends Spawner{
-    private static final int SPAWN_INTERVAL = 7;
-    private static final double SPAWN_CHANCE = 0.5;
-
+public class Caves extends Spawner{
+    private static final int SPAWN_INTERVAL = 5;
     /**
      * Constructor for Spawner class
      *
      * @param spawnable instance of subclass of Animals
      */
-    public Meadow(List<Class<? extends Animal>> spawnable) {
-        super('w', "Meadows", spawnable);
+    public Caves(List<Class<? extends Animal>> spawnable) {
+        super('C', "Caves", spawnable);
     }
 
     /**
-     * Meadows defines its own spawn conditions and animals
+     * Caves defines its own spawn conditions and animals
      */
     @Override
     protected void maybeSpawnAnimal(Location location) {
@@ -36,23 +33,21 @@ public class Meadow extends Spawner{
                 .stream()
                 .filter(loc -> !loc.containsAnActor())
                 .toList();
-        if (surroundings.isEmpty() || random.nextDouble() >= SPAWN_CHANCE)
-            return;
+
+        if (surroundings.isEmpty()) return;
 
         Location loc = surroundings.get(random.nextInt(surroundings.size()));
 
         Class<? extends Animal> type = spawnable.get(random.nextInt(spawnable.size()));
 
             try {
-                    Animal newAnimal = createNewAnimal(type);
+                Animal newAnimal = createNewAnimal(type);
                 if (newAnimal != null) {
-                    newAnimal.enableAbility(Abilities.ANIMAL_CAN_EAT);
                     loc.addActor(newAnimal);
                     applySpawnEffect(type, location);
-
                 }
             } catch (Exception e) {
 
             }
+        }
     }
-}

@@ -13,7 +13,7 @@ import game.weapons.Breath;
  * Dragons start in the FireState, can be tamed, and has both standard and unique
  * behaviours like as shooting fireballs and wandering.
  */
-public class Dragon extends Creature {
+public class Dragon extends Creatures {
     private final int SHOOT_BURN_DURATION = 3;
     private final int SHOOT_DAMAGE = 10;
 

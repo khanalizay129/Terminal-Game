@@ -15,7 +15,7 @@ import game.capabilities.StatefulAnimal;
  * multiple states.
  * Handles logic for playturn for all subclasses that extends Creatures class
  */
-public abstract class Creature extends Animal implements StatefulAnimal {
+public abstract class Creatures extends Animal implements StatefulAnimal {
     private Actor tamer;
     protected AnimalStates currentState;
 
@@ -30,7 +30,7 @@ public abstract class Creature extends Animal implements StatefulAnimal {
      * @param tameRate    probability of taming creature
      * @param currentState initial state of the creature
      */
-    public Creature(String name, char displayChar, int hitPoints, int warmth, float tameRate, AnimalStates currentState) {
+    public Creatures(String name, char displayChar, int hitPoints, int warmth, float tameRate, AnimalStates currentState) {
         super(name, displayChar, hitPoints, warmth, tameRate);
         this.currentState = currentState;
     }
