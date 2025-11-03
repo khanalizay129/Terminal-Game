@@ -8,6 +8,8 @@ import edu.monash.fit2099.engine.positions.Location;
 import edu.monash.fit2099.engine.weapons.Weapon;
 import game.actions.AttackAction;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Random;
 
 /**
@@ -34,6 +36,7 @@ public abstract class PhysicalWeapon extends Item implements Weapon {
      * Display character of weapon
      */
     protected char displayChar;
+    private static final List<PhysicalWeapon> allPhysicalWeapons = new ArrayList<>();
 
     /**
      * Constructor of physical weapon
@@ -76,6 +79,15 @@ public abstract class PhysicalWeapon extends Item implements Weapon {
         return String.format("%s %s %s for %d damage", attacker, verb, target, damage);
 
     }
+
+    /**
+     * Getter for all physical weapons arraylist
+     * @return all physical weapons arraylist
+     */
+    public static List<PhysicalWeapon> getAllPhysicalWeapons() {
+        return allPhysicalWeapons;
+    }
+
 
 
 }

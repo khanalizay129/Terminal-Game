@@ -2,9 +2,12 @@ package game.grounds;
 
 import edu.monash.fit2099.engine.positions.Ground;
 import edu.monash.fit2099.engine.positions.Location;
-import game.actors.Animal;
+import game.actors.*;
+import game.effects.*;
 
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Random;
 
 /**
@@ -28,6 +31,10 @@ public abstract class Spawner extends Ground {
      * List of spawnable animals as classes
      */
     protected final List<Class<? extends Animal>> spawnable;
+    /**
+     * Hashmap of spawn effects
+     */
+    protected final Map<Class<? extends Animal>, SpawnEffect> spawnEffects = new HashMap<>();
 
 
     /**
@@ -38,6 +45,12 @@ public abstract class Spawner extends Ground {
     public Spawner(char displayChar, String name, List<Class<? extends Animal>> spawnable) {
         super(displayChar, name);
         this.spawnable = spawnable;
+
+        spawnEffects.put(Deer.class, new DeerSpawnEffect());
+        spawnEffects.put(Bear.class, new BearSpawnEffect());
+        spawnEffects.put(Wolf.class, new WolfSpawnEffect());
+        spawnEffects.put(Crocodile.class, new CrocodileSpawnEffect());
+
     }
 
     /**
@@ -68,4 +81,17 @@ public abstract class Spawner extends Ground {
         }
 
     }
+
+    /**
+     * Calls spawn effect of specific animal class
+     * @param animalClass One of the animals
+     * @param location of spawner
+     */
+    protected void applySpawnEffect(Class<? extends Animal> animalClass, Location location) {
+        SpawnEffect effect = spawnEffects.get(animalClass);
+        if (effect != null) {
+            effect.spawnEffect(location);
+        }
+    }
+
 }
