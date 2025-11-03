@@ -41,6 +41,7 @@ public class Caves extends Spawner{
                 Animal newAnimal = createNewAnimal(type);
                 if (newAnimal != null) {
                     loc.addActor(newAnimal);
+                    applySpawnEffect(type, location);
                 }
             } catch (Exception e) {
 
