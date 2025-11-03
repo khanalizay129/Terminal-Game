@@ -16,7 +16,7 @@ public class WeaponChest extends Chest{
      * Constructor.
      */
     public WeaponChest() {
-        super();
+        super('$', "WeaponChest");
     }
 
     /**

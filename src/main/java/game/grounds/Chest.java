@@ -11,8 +11,8 @@ public abstract class Chest extends Ground implements Destroyable {
     /**
      * Constructor.
      */
-    public Chest() {
-        super('%', "Mystery Chest");
+    public Chest(char displayChar, String name) {
+        super(displayChar, name);
     }
 
     public ActionList allowableActions(Actor actor, Location location , String direction){

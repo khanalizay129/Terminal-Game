@@ -24,7 +24,7 @@ public class BuffDebuffChest extends Chest {
      * Constructor.
      */
     public BuffDebuffChest() {
-        super();
+        super('&', "Buff/Debuff Chest");
 
         effects.add(new PoisonEffect());
         effects.add(new FrostbiteEffect());
