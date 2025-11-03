@@ -156,8 +156,8 @@ public class Earth extends World {
         forest.at(7,5).setGround(new Meadows(List.of(Deer.class, Crocodile.class)));
         forest.at(24,6).setGround(new Swamp(List.of(Crocodile.class, Deer.class)));
         forest.at(2,3).setGround(new TeleportChest());
-        forest.at(3,3).setGround(new BuffDebuffChest());
-        forest.at(4,3).setGround(new WeaponChest());
+        forest.at(2,1).setGround(new BuffDebuffChest());
+        forest.at(0,1).setGround(new WeaponChest());
 
         planes.at(2,3).setGround(new Caves(List.of(Bear.class,Wolf.class)));
         planes.at(4,2).setGround(new Meadows(List.of(Deer.class,Bear.class)));

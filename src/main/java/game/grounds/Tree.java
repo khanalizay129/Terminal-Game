@@ -24,8 +24,16 @@ public abstract class Tree extends Ground {
      */
     protected final int RADIUS = 1;
 
+    /**
+     * List of behaviours associated with this tree.
+     * Behaviours are executed every turn.
+     */
     protected List<TreeBehaviour> behaviours = new ArrayList<>();
 
+    /**
+     * The name of the map this tree belongs to.
+     * Used to fetch the behaviours from the TreeBehaviourRegistry.
+     */
     protected String mapName;
 
     /**
@@ -38,6 +46,13 @@ public abstract class Tree extends Ground {
         super(displayChar, name);
     }
 
+    /**
+     * Called once per turn.
+     * Increments the turn counter and executes all behaviours associated with this tree.
+     * If the tree has not yet fetched behaviours for its map, it retrieves them from the TreeBehaviourRegistry.
+     *
+     * @param location the location of this tree on the map
+     */
     @Override
     public void tick(Location location) {
         turnCounter++;
