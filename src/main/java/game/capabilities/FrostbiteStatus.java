@@ -76,4 +76,12 @@ public class FrostbiteStatus implements Status {
         return active && duration > 0;
     }
 
+    /**
+     * Getter for duration
+     * @return duration int value
+     */
+    public int getDuration() {
+        return duration;
+    }
+
 }

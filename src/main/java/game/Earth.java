@@ -53,6 +53,8 @@ public class Earth extends World {
         groundCreator.registerGround('t', WildAppleSapling::new);
         groundCreator.registerGround('b', YewBerrySapling::new);
         groundCreator.registerGround('%', TeleportChest::new);
+        groundCreator.registerGround('&', BuffDebuffChest::new);
+        groundCreator.registerGround('$', WeaponChest::new);
 
         List<String> map = Arrays.asList(
                 "..#....T................................",
@@ -143,6 +145,8 @@ public class Earth extends World {
         gameMap.at(24,6).setGround(new Swamp(List.of(Crocodile.class, Deer.class)));
 
         gameMap.at(2,3).setGround(new TeleportChest());
+        gameMap.at(3,3).setGround(new BuffDebuffChest());
+        gameMap.at(4,3).setGround(new WeaponChest());
 
         planesMap.at(2,4).setGround(new Tundra(List.of(Wolf.class, Crocodile.class)));
         planesMap.at(2,3).setGround(new Caves(List.of(Bear.class,Wolf.class)));
@@ -150,6 +154,8 @@ public class Earth extends World {
         planesMap.at(2,4).setGround(new Swamp(List.of(Crocodile.class)));
 
         planesMap.at(2,3).setGround(new TeleportChest());
+        planesMap.at(3,3).setGround(new BuffDebuffChest());
+        planesMap.at(4,3).setGround(new WeaponChest());
 
         gameMap.at(1,0).addItem(new Axe(15, "swings axe at", 75, "Axe", 'p'));
         gameMap.at(1,2).addItem(new Torch(10, "swings torch at", 50, "Torch", 'y'));

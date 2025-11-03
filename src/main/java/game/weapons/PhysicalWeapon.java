@@ -36,7 +36,6 @@ public abstract class PhysicalWeapon extends Item implements Weapon {
      * Display character of weapon
      */
     protected char displayChar;
-    private static final List<PhysicalWeapon> allPhysicalWeapons = new ArrayList<>();
 
     /**
      * Constructor of physical weapon
@@ -52,15 +51,6 @@ public abstract class PhysicalWeapon extends Item implements Weapon {
         this.verb = verb;
         this.hitRate = hitRate;
         this.name = name;
-        allPhysicalWeapons.add(this);
-    }
-
-    /**
-     * Getter for all physical weapons arraylist
-     * @return all physical weapons arraylist
-     */
-    public static List<PhysicalWeapon> getAllPhysicalWeapons() {
-        return allPhysicalWeapons;
     }
 
     /**
@@ -89,13 +79,6 @@ public abstract class PhysicalWeapon extends Item implements Weapon {
 
     }
 
-    /**
-     * Getter for all physical weapons arraylist
-     * @return all physical weapons arraylist
-     */
-    public static List<PhysicalWeapon> getAllPhysicalWeapons() {
-        return allPhysicalWeapons;
-    }
 
 
 
