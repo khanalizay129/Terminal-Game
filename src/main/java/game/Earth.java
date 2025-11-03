@@ -68,8 +68,6 @@ public class Earth extends World {
         ManageWeather.registerWeather(new Blizzard());
         ManageWeather.registerWeather(new Rain());
         ManageWeather.registerWeather(new ThunderStorm());
-        groundCreator.registerGround('&', BuffDebuffChest::new);
-        groundCreator.registerGround('$', WeaponChest::new);
 
 
 
@@ -161,9 +159,9 @@ public class Earth extends World {
         forest.at(10,9).setGround(new Caves(List.of(Bear.class, Wolf.class, Deer.class)));
         forest.at(7,5).setGround(new Meadows(List.of(Deer.class, Crocodile.class)));
         forest.at(24,6).setGround(new Swamp(List.of(Crocodile.class, Deer.class)));
-        gameMap.at(2,3).setGround(new TeleportChest());
-        gameMap.at(3,3).setGround(new BuffDebuffChest());
-        gameMap.at(4,3).setGround(new WeaponChest());
+        forest.at(2,3).setGround(new TeleportChest());
+        forest.at(3,3).setGround(new BuffDebuffChest());
+        forest.at(4,3).setGround(new WeaponChest());
 
         planes.at(2,3).setGround(new Caves(List.of(Bear.class,Wolf.class)));
         planes.at(4,2).setGround(new Meadows(List.of(Deer.class,Bear.class)));
@@ -174,9 +172,9 @@ public class Earth extends World {
         forest.at(1,0).addItem(new Axe(15, "swings axe at", 75, "Axe", 'p'));
         forest.at(1,2).addItem(new Torch(10, "swings torch at", 50, "Torch", 'y'));
         forest.at(1,1).addItem(new Bow(5, "shoots arrow at", 25, "Bow", 'c'));
-        planesMap.at(2,3).setGround(new TeleportChest());
-        planesMap.at(3,3).setGround(new BuffDebuffChest());
-        planesMap.at(4,3).setGround(new WeaponChest());
+        planes.at(2,3).setGround(new TeleportChest());
+        planes.at(3,3).setGround(new BuffDebuffChest());
+        planes.at(4,3).setGround(new WeaponChest());
 
         Teledoor.addLocation(forest.at(10, 3));
         Teledoor.addLocation(planes.at(6, 1));
