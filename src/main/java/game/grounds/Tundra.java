@@ -5,6 +5,7 @@ import game.actors.Animal;
 import game.actors.attributes.Abilities;
 
 import java.util.List;
+import java.util.Random;
 
 /**
  * Spawner type Tundra
@@ -27,6 +28,8 @@ public class Tundra extends Spawner{
      */
     @Override
     protected void maybeSpawnAnimal(Location location) {
+        Random random = new Random();
+
         List<Location> surroundings = location.getNearbyLocations(RADIUS)
                 .stream()
                 .filter(loc -> !loc.containsAnActor())

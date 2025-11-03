@@ -4,6 +4,7 @@ import edu.monash.fit2099.engine.positions.Location;
 import game.actors.Animal;
 
 import java.util.List;
+import java.util.Random;
 
 /**
  * Spawner type Caves
@@ -24,6 +25,8 @@ public class Caves extends Spawner{
      */
     @Override
     protected void maybeSpawnAnimal(Location location) {
+        Random random = new Random();
+
         if (turnCounter % SPAWN_INTERVAL != 0) return;
 
         List<Location> surroundings = location.getNearbyLocations(RADIUS)

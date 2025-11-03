@@ -52,6 +52,15 @@ public abstract class PhysicalWeapon extends Item implements Weapon {
         this.verb = verb;
         this.hitRate = hitRate;
         this.name = name;
+        allPhysicalWeapons.add(this);
+    }
+
+    /**
+     * Getter for all physical weapons arraylist
+     * @return all physical weapons arraylist
+     */
+    public static List<PhysicalWeapon> getAllPhysicalWeapons() {
+        return allPhysicalWeapons;
     }
 
     /**
