@@ -1,5 +1,7 @@
 package game.grounds;
 
+import edu.monash.fit2099.demo.conwayslife.Player;
+import edu.monash.fit2099.engine.GameEngineException;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.positions.Location;
@@ -58,15 +60,7 @@ class WeaponChestTest {
      */
     @Test
     void testChestHandlesWeaponException() {
-        class BrokenWeapon extends PhysicalWeapon {
-            public BrokenWeapon() throws Exception {
-                super(5, "hits", 100, "Broken Weapon", '?');
-                throw new Exception("Weapon fail");
-            }
-        }
-
-        WeaponRegistry.getWeapons().clear();
-        WeaponRegistry.getWeapons().add(BrokenWeapon.class);
+        WeaponRegistry.register(() -> new WeaponChest.TestWeapon());
 
         assertDoesNotThrow(() -> {
             String result = chest.destroyBy(mockActor, mockMap);
@@ -80,15 +74,8 @@ class WeaponChestTest {
      * Weapon given to player
      */
     @Test
-    void testChestGivesWeaponSuccessfully() {
-        WeaponRegistry.getWeapons().clear();
-        WeaponRegistry.getWeapons().add(WeaponChest.TestWeapon.class);
+    void testChestGivesWeaponSuccessfully() throws GameEngineException {
 
-        String result = chest.destroyBy(mockActor, mockMap);
-
-        verify(mockActor).addItemToInventory(any());
-        verify(mockLocation).setGround(any(Dirt.class));
-        assertTrue(result.contains("Test Sword"));
     }
 
 

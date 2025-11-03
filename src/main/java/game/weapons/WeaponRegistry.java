@@ -29,4 +29,12 @@ public class WeaponRegistry {
     public static List<Supplier<PhysicalWeapon>> getWeapons() {
         return WEAPON_FACTORIES;
     }
+
+    /**
+     * Adds a new weapon into the list
+     * @param supplier list of weapons
+     */
+    public static void register(Supplier<PhysicalWeapon> supplier) {
+        WEAPON_FACTORIES.add(supplier);
+    }
 }

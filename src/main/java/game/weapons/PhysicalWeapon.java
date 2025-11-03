@@ -66,8 +66,6 @@ public abstract class PhysicalWeapon extends Item implements Weapon {
      * @param map      the map on which the attack was executed
      * @return the description of what the weapon did when the attack was performed
      */
-
-
     @Override
     public String attack(Actor attacker, Actor target, GameMap map) {
         Random rand = new Random();
