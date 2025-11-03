@@ -1,11 +1,10 @@
-package game.capabilities;
+package game.weather;
 
 import edu.monash.fit2099.engine.GameEngineException;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.items.Item;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.positions.GroundCreator;
-import game.weather.WeatherStatus;
 
 import java.util.ArrayList;
 import java.util.List;

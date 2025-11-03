@@ -18,6 +18,9 @@ import java.util.Random;
  * Type of physical weapon/logic for bow
  */
 public class Bow extends PhysicalWeapon {
+    static {
+        WeaponRegistry.register(Bow.class);
+    }
     /**
      * Gets nearby locations of up to 3 tiles
      */

@@ -5,6 +5,7 @@ import game.actors.Animal;
 import game.actors.attributes.Abilities;
 
 import java.util.List;
+import java.util.Random;
 
 /**
  * Spawner type Meadows
@@ -27,6 +28,8 @@ public class Meadows extends Spawner{
      */
     @Override
     protected void maybeSpawnAnimal(Location location) {
+        Random random = new Random();
+
         if (turnCounter % SPAWN_INTERVAL != 0) return;
 
         List<Location> surroundings = location.getNearbyLocations(RADIUS)

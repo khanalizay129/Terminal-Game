@@ -2,13 +2,12 @@ package game;
 
 import edu.monash.fit2099.engine.displays.Display;
 import edu.monash.fit2099.engine.positions.DefaultGroundCreator;
-import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.positions.World;
 import game.actors.Bear;
 import game.actors.Deer;
 import game.actors.Player;
 import game.actors.Wolf;
-import game.capabilities.ManageWeather;
+import game.weather.ManageWeather;
 import game.grounds.DropFruitTreeBehaviour;
 import game.behaviours.TreeBehaviourRegistry;
 import game.grounds.*;
@@ -17,9 +16,6 @@ import game.items.*;
 import game.weapons.Axe;
 import game.weapons.Bow;
 import game.weapons.Torch;
-import game.capabilities.ManageWeather;
-import game.grounds.DropFruitTreeBehaviour;
-import game.behaviours.TreeBehaviourRegistry;
 import game.weather.Blizzard;
 import game.weather.Rain;
 import game.weather.Sunny;
@@ -144,6 +140,11 @@ public class Earth extends World {
         TreeBehaviourRegistry.register("Forest", HazelnutTree.class,
                                         new DropFruitTreeBehaviour(10, Hazelnut::new));
 
+        TreeBehaviourRegistry.register("Forest", WolfYewBerryTree.class,
+                new DropFruitTreeBehaviour(5, YewBerry::new),
+                new DropFruitTreeBehaviour(true, YewBerry::new)
+        );
+
         Player player = new Player("Explorer", 'ඞ', 100);
         this.addPlayer(player, forest.at(1, 1));
 
@@ -154,6 +155,9 @@ public class Earth extends World {
         forest.at(10,9).setGround(new Caves(List.of(Bear.class, Wolf.class, Deer.class)));
         forest.at(7,5).setGround(new Meadows(List.of(Deer.class, Crocodile.class)));
         forest.at(24,6).setGround(new Swamp(List.of(Crocodile.class, Deer.class)));
+        forest.at(2,3).setGround(new TeleportChest());
+        forest.at(3,3).setGround(new BuffDebuffChest());
+        forest.at(4,3).setGround(new WeaponChest());
 
         planes.at(2,3).setGround(new Caves(List.of(Bear.class,Wolf.class)));
         planes.at(4,2).setGround(new Meadows(List.of(Deer.class,Bear.class)));
@@ -164,6 +168,9 @@ public class Earth extends World {
         forest.at(1,0).addItem(new Axe(15, "swings axe at", 75, "Axe", 'p'));
         forest.at(1,2).addItem(new Torch(10, "swings torch at", 50, "Torch", 'y'));
         forest.at(1,1).addItem(new Bow(5, "shoots arrow at", 25, "Bow", 'c'));
+        planes.at(2,3).setGround(new TeleportChest());
+        planes.at(3,3).setGround(new BuffDebuffChest());
+        planes.at(4,3).setGround(new WeaponChest());
 
         Teledoor.addLocation(forest.at(10, 3));
         Teledoor.addLocation(planes.at(6, 1));

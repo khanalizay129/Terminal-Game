@@ -4,6 +4,7 @@ import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.positions.Location;
 import game.weapons.PhysicalWeapon;
+import game.weapons.WeaponRegistry;
 
 import java.util.*;
 import java.util.Random;
@@ -27,20 +28,36 @@ public class WeaponChest extends Chest{
     @Override
     public String destroyBy(Actor actor, GameMap map) {
         Random random = new Random();
+        Location location = map.locationOf(actor);
 
-        try {
-            if (!PhysicalWeapon.getAllPhysicalWeapons().isEmpty()) {
-                List<PhysicalWeapon> weapons = PhysicalWeapon.getAllPhysicalWeapons();
-                PhysicalWeapon randomWeapon = weapons.get(random.nextInt(weapons.size()));
-                PhysicalWeapon newWeapon = randomWeapon.getClass().getDeclaredConstructor().newInstance();
+        List<Class<? extends PhysicalWeapon>> weaponClasses = WeaponRegistry.getWeapons();
 
-                actor.addItemToInventory(newWeapon);
-                return "You just got a " + newWeapon + " from the chest!";
-            }
-        }catch(Exception e){
-
+        if (weaponClasses.isEmpty()) {
+            return "The chest is empty!";
         }
 
-        return "The chest is empty!";
+        try {
+            //Pick a random weapon from the list
+            Class<? extends PhysicalWeapon> weaponClass = weaponClasses.get(random.nextInt(weaponClasses.size()));
+
+            PhysicalWeapon newWeapon = weaponClass.getDeclaredConstructor().newInstance();
+
+            actor.addItemToInventory(newWeapon);
+            location.setGround(new Dirt());
+
+            return "You just got a " + newWeapon + " from the chest!";
+        } catch (Exception e) {
+            return "The chest is empty!";
+        }
+    }
+
+    /**
+     * For testing purposes, creates a test weapon
+     */
+    static class TestWeapon extends PhysicalWeapon {
+        public TestWeapon() {
+            super(10, "slashes", 80, "Test Sword", '!');
+            System.out.println("TestWeapon instantiated");
+        }
     }
 }
