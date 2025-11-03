@@ -17,9 +17,7 @@ import game.actors.attributes.Abilities;
 import game.actors.attributes.Statistic;
 import game.capabilities.*;
 
-import java.util.List;
-import java.util.Random;
-import java.util.TreeMap;
+import java.util.*;
 
 /**
  * Abstract base class for tameable animals
@@ -288,4 +286,13 @@ public abstract class Animal extends Actor implements Tameable, Flammable, Freez
     public List<Item> getItemInventory() {
         return super.getItemInventory();
     }
+
+    /**
+     * Getter for behaviours of animals
+     * @return behaviours, read only
+     */
+    public Collection<Behaviour> getBehaviours() {
+        return behaviours.values();
+    }
+
 }

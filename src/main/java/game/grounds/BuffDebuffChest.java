@@ -24,7 +24,7 @@ public class BuffDebuffChest extends Chest {
      * Constructor.
      */
     public BuffDebuffChest() {
-        super();
+        super('&', "Buff/Debuff Chest");
 
         effects.add(new PoisonEffect());
         effects.add(new FrostbiteEffect());
@@ -43,6 +43,7 @@ public class BuffDebuffChest extends Chest {
 
         ActorEffect effect = effects.get(random.nextInt(effects.size()));
         effect.ActorEffect(actor, location);
+        location.setGround(new Dirt());
 
         return actor + " has destroyed " + this + ".\n" +
                 actor + " has been given the " + effect;
