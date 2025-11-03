@@ -2,13 +2,12 @@ package game;
 
 import edu.monash.fit2099.engine.displays.Display;
 import edu.monash.fit2099.engine.positions.DefaultGroundCreator;
-import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.positions.World;
 import game.actors.Bear;
 import game.actors.Deer;
 import game.actors.Player;
 import game.actors.Wolf;
-import game.capabilities.ManageWeather;
+import game.weather.ManageWeather;
 import game.grounds.DropFruitTreeBehaviour;
 import game.behaviours.TreeBehaviourRegistry;
 import game.grounds.*;
@@ -17,9 +16,6 @@ import game.items.*;
 import game.weapons.Axe;
 import game.weapons.Bow;
 import game.weapons.Torch;
-import game.capabilities.ManageWeather;
-import game.grounds.DropFruitTreeBehaviour;
-import game.behaviours.TreeBehaviourRegistry;
 import game.weather.Blizzard;
 import game.weather.Rain;
 import game.weather.Sunny;
@@ -86,7 +82,7 @@ public class Earth extends World {
         this.addGameMap(forest);
 
 
-        List<String> planes = Arrays.asList(
+        List<String> mapPlanes = Arrays.asList(
                 "....O.......,..",
                 "...b.......%...",
                 ".........#.....",
