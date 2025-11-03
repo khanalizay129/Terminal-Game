@@ -8,6 +8,7 @@ import game.weapons.WeaponRegistry;
 
 import java.util.*;
 import java.util.Random;
+import java.util.function.Supplier;
 
 /**
  * Gives players an item once chest is destroyed by player
@@ -30,7 +31,7 @@ public class WeaponChest extends Chest{
         Random random = new Random();
         Location location = map.locationOf(actor);
 
-        List<Class<? extends PhysicalWeapon>> weaponClasses = WeaponRegistry.getWeapons();
+        List<Supplier<PhysicalWeapon>> weaponClasses = WeaponRegistry.getWeapons();
 
         if (weaponClasses.isEmpty()) {
             return "The chest is empty!";
@@ -38,15 +39,16 @@ public class WeaponChest extends Chest{
 
         try {
             //Pick a random weapon from the list
-            Class<? extends PhysicalWeapon> weaponClass = weaponClasses.get(random.nextInt(weaponClasses.size()));
+            Supplier<PhysicalWeapon> weaponClass = weaponClasses.get(random.nextInt(weaponClasses.size()));
 
-            PhysicalWeapon newWeapon = weaponClass.getDeclaredConstructor().newInstance();
+            PhysicalWeapon newWeapon = weaponClass.get();
 
             actor.addItemToInventory(newWeapon);
             location.setGround(new Dirt());
 
             return "You just got a " + newWeapon + " from the chest!";
         } catch (Exception e) {
+            location.setGround(new Dirt());
             return "The chest is empty!";
         }
     }

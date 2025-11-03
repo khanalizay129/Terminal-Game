@@ -2,27 +2,31 @@ package game.weapons;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.function.Supplier;
 
 /**
  * Registry for weapons
  */
 public class WeaponRegistry {
 
-    private static final List<Class<? extends PhysicalWeapon>> WEAPON_CLASSES = new ArrayList<>();
+    private static final List<Supplier<PhysicalWeapon>> WEAPON_FACTORIES = new ArrayList<>();
 
     /**
-     * Adds a weapon to arraylist
-     * @param weaponClass
+     * Static initializer of weapons
+     * Registers all weapons with params
      */
-    public static void register(Class<? extends PhysicalWeapon> weaponClass) {
-        WEAPON_CLASSES.add(weaponClass);
+    static {
+        //Register weapons with their parameters
+        WEAPON_FACTORIES.add(() -> new Axe(20, "slashes", 90, "Axe", 'p'));
+        WEAPON_FACTORIES.add(() -> new Bow(20, "shoots", 90, "Bow", 'c'));
+        WEAPON_FACTORIES.add(() -> new Torch(20,"hits",90,"Torch",'y'));
     }
 
     /**
-     * Getter for weapon arraylist
-     * @return arraylist of weapons
+     * Getter for weapons list
+     * @return weapons list
      */
-    public static List<Class<? extends PhysicalWeapon>> getWeapons() {
-        return WEAPON_CLASSES;
+    public static List<Supplier<PhysicalWeapon>> getWeapons() {
+        return WEAPON_FACTORIES;
     }
 }

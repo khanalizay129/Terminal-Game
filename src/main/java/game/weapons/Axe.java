@@ -19,9 +19,6 @@ import java.util.Random;
  * Physical weapon type/has logic for Axe weapon.
  */
 public class Axe extends PhysicalWeapon {
-    static {
-        WeaponRegistry.register(Axe.class);
-    }
     private double bleedRate;
 
     /**
