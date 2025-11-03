@@ -5,12 +5,7 @@ import edu.monash.fit2099.engine.positions.Ground;
 import edu.monash.fit2099.engine.positions.Location;
 import game.capabilities.Freezable;
 import game.capabilities.Freezing;
-import game.grounds.Dirt;
-import game.grounds.Fire;
 import game.grounds.Snow;
-
-import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.Random;
 
 public class Blizzard implements WeatherStatus {
