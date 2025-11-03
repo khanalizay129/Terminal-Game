@@ -91,7 +91,7 @@ public class MonologueBehaviour implements Behaviour {
                 break;
             } else if (isSpecialGround(here) &&
                     rand.nextInt(HUNDRED_PERCENT) < GROUND_PROMPT_CHANCE) {
-                prompt = new GroundPrompt().buildPrompt(actor, item, ground);
+                prompt = new GroundPrompt().buildPrompt(actor, item, here.getGround());
                 break;
             }
         }
