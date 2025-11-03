@@ -15,7 +15,7 @@ public class TeleportChest extends Chest  {
      * Constructor.
      */
     public TeleportChest() {
-        super();
+        super('%', "Teleport Chest");
 
     }
 
