@@ -2,18 +2,22 @@ package game;
 
 import edu.monash.fit2099.engine.displays.Display;
 import edu.monash.fit2099.engine.positions.DefaultGroundCreator;
-import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.positions.World;
 import game.actors.Bear;
 import game.actors.Deer;
 import game.actors.Player;
 import game.actors.Wolf;
+import game.capabilities.ManageWeather;
 import game.grounds.*;
 import game.actors.*;
 import game.items.*;
 import game.weapons.Axe;
 import game.weapons.Bow;
 import game.weapons.Torch;
+import game.weather.Blizzard;
+import game.weather.Rain;
+import game.weather.Sunny;
+import game.weather.ThunderStorm;
 
 import java.util.Arrays;
 import java.util.List;
@@ -48,8 +52,13 @@ public class Earth extends World {
         groundCreator.registerGround('#', Teledoor::new);
         groundCreator.registerGround('O', TeleportationCircle::new);
 
+        ManageWeather.registerWeather(new Sunny());
+        ManageWeather.registerWeather(new Blizzard());
+        ManageWeather.registerWeather(new Rain());
+        ManageWeather.registerWeather(new ThunderStorm());
 
-        List<String> map = Arrays.asList(
+
+        List<String> mapForest = Arrays.asList(
                 "..#....T................................",
                 "....O...................................",
                 "..Y...A.................................",
@@ -62,48 +71,45 @@ public class Earth extends World {
                 "........................................"
         );
 
-        GameMap gameMap = new GameMap("Forest", groundCreator, map);
-        this.addGameMap(gameMap);
+        ManageWeather forest = new ManageWeather("Forest", groundCreator, mapForest);
+        this.addGameMap(forest);
 
 
-        List<String> planes = Arrays.asList(
+        List<String> mapPlanes = Arrays.asList(
                 "....O..........",
                 "...............",
                 ".........#.....",
                 "...............",
                 "..............."
         );
-        GameMap planesMap = new GameMap("Planes", groundCreator, planes);
-        this.addGameMap(planesMap);
+        ManageWeather planes = new ManageWeather("Planes", groundCreator, mapPlanes);
+        this.addGameMap(planes);
 
 
 
         Player player = new Player("Explorer", 'ඞ', 100);
-        this.addPlayer(player, gameMap.at(1, 1));
-        //gameMap.at(1,3).addActor(new Deer());
-        //gameMap.at(3,3).addActor(new Wolf());
-        //gameMap.at(3, 1).addActor(new Bear());
-        gameMap.at(10,5).setGround(new Tundra(List.of(Bear.class)));
-        gameMap.at(10,9).setGround(new Caves(List.of(Bear.class, Wolf.class, Deer.class)));
-        gameMap.at(7,5).setGround(new Meadows(List.of(Deer.class)));
+        this.addPlayer(player, forest.at(1, 1));
+        forest.at(10,5).setGround(new Tundra(List.of(Bear.class)));
+        forest.at(10,9).setGround(new Caves(List.of(Bear.class, Wolf.class, Deer.class)));
+        forest.at(7,5).setGround(new Meadows(List.of(Deer.class)));
 
-        planesMap.at(2,4).setGround(new Tundra(List.of(Wolf.class)));
-        planesMap.at(2,3).setGround(new Caves(List.of(Bear.class,Wolf.class)));
-        planesMap.at(4,2).setGround(new Meadows(List.of(Deer.class,Bear.class)));
+        planes.at(2,4).setGround(new Tundra(List.of(Wolf.class)));
+        planes.at(2,3).setGround(new Caves(List.of(Bear.class,Wolf.class)));
+        planes.at(4,2).setGround(new Meadows(List.of(Deer.class,Bear.class)));
 
-        gameMap.at(1,0).addItem(new Axe(15, "swings axe at", 75, "Axe", 'p'));
-        gameMap.at(1,2).addItem(new Torch(10, "swings torch at", 50, "Torch", 'y'));
-        gameMap.at(1,1).addItem(new Bow(5, "shoots arrow at", 25, "Bow", 'c'));
+        forest.at(1,0).addItem(new Axe(15, "swings axe at", 75, "Axe", 'p'));
+        forest.at(1,2).addItem(new Torch(10, "swings torch at", 50, "Torch", 'y'));
+        forest.at(1,1).addItem(new Bow(5, "shoots arrow at", 25, "Bow", 'c'));
 
-        Teledoor.addLocation(gameMap.at(10, 3));
-        Teledoor.addLocation(planesMap.at(6, 1));
+        Teledoor.addLocation(forest.at(10, 3));
+        Teledoor.addLocation(planes.at(6, 1));
 
-        TeleportationCircle.addLocation(gameMap.at(5, 7));
-        TeleportationCircle.addLocation(planesMap.at(3, 4));
+        TeleportationCircle.addLocation(forest.at(5, 7));
+        TeleportationCircle.addLocation(planes.at(3, 4));
 
-        TeleCube.addLocation(gameMap.at(5, 7));
-        TeleCube.addLocation(planesMap.at(3, 4));
+        TeleCube.addLocation(forest.at(5, 7));
+        TeleCube.addLocation(planes.at(3, 4));
 
-        gameMap.at(4, 7).addActor(new Dragon());
+        forest.at(4, 7).addActor(new Dragon());
     }
 }
