@@ -61,6 +61,8 @@ public class Earth extends World {
         groundCreator.registerGround('t', WildAppleSapling::new);
         groundCreator.registerGround('b', YewBerrySapling::new);
         groundCreator.registerGround('%', TeleportChest::new);
+        groundCreator.registerGround('$', WeaponChest::new);
+        groundCreator.registerGround('&', BuffDebuffChest::new);
 
         ManageWeather.registerWeather(new Sunny());
         ManageWeather.registerWeather(new Blizzard());
@@ -86,7 +88,7 @@ public class Earth extends World {
         this.addGameMap(forest);
 
 
-        List<String> planes = Arrays.asList(
+        List<String> mapPlanes = Arrays.asList(
                 "....O.......,..",
                 "...b.......%...",
                 ".........#.....",
@@ -145,6 +147,9 @@ public class Earth extends World {
         Player player = new Player("Explorer", 'ඞ', 100);
         this.addPlayer(player, forest.at(1, 1));
 
+        forest.at(2,2).setGround(new TeleportChest());
+        forest.at(2,4).setGround(new WeaponChest());
+        forest.at(3,3).setGround(new BuffDebuffChest());
         forest.at(10,5).setGround(new Tundra(List.of(Bear.class)));
         forest.at(10,9).setGround(new Caves(List.of(Bear.class, Wolf.class, Deer.class)));
         forest.at(7,5).setGround(new Meadows(List.of(Deer.class, Crocodile.class)));
